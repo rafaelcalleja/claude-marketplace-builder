@@ -67,22 +67,22 @@
 
 **Purpose**: Port registry management from curator.py to TypeScript
 
-- [ ] T021 [Registry] Create src/lib/registry.ts with loadRegistry function reading registry.json
-- [ ] T022 [P] [Registry] Add saveRegistry function to src/lib/registry.ts with atomicWrite
-- [ ] T023 [P] [Registry] Add validateRegistry function to src/lib/registry.ts checking version and plugins array
-- [ ] T024 [P] [Registry] Add filterRegistry function to src/lib/registry.ts (port from select-blessed-v3.ts)
-- [ ] T025 [P] [Registry] Add mergePlugins function to src/lib/registry.ts for handling duplicate plugins
+- [X] T021 [Registry] Create src/lib/registry.ts with loadRegistry function reading registry.json
+- [X] T022 [P] [Registry] Add saveRegistry function to src/lib/registry.ts with atomicWrite
+- [X] T023 [P] [Registry] Add validateRegistry function to src/lib/registry.ts checking version and plugins array
+- [X] T024 [P] [Registry] Add filterRegistry function to src/lib/registry.ts (port from select-blessed-v3.ts)
+- [X] T025 [P] [Registry] Add mergePlugins function to src/lib/registry.ts for handling duplicate plugins
 
 ### Unit Tests for Registry
 
-- [ ] T026 [P] [Test] Create tests/unit/registry.test.ts testing loadRegistry with valid registry.json
-- [ ] T027 [P] [Test] Add test in tests/unit/registry.test.ts for loadRegistry with missing file (throw RegistryError)
-- [ ] T028 [P] [Test] Add test in tests/unit/registry.test.ts for loadRegistry with malformed JSON
-- [ ] T029 [P] [Test] Add test in tests/unit/registry.test.ts for saveRegistry preserving format
-- [ ] T030 [P] [Test] Add test in tests/unit/registry.test.ts for filterRegistry with selected IDs
-- [ ] T031 [P] [Test] Add test in tests/unit/registry.test.ts for filterRegistry excluding empty plugins
+- [X] T026 [P] [Test] Create tests/unit/registry.test.ts testing loadRegistry with valid registry.json
+- [X] T027 [P] [Test] Add test in tests/unit/registry.test.ts for loadRegistry with missing file (throw RegistryError)
+- [X] T028 [P] [Test] Add test in tests/unit/registry.test.ts for loadRegistry with malformed JSON
+- [X] T029 [P] [Test] Add test in tests/unit/registry.test.ts for saveRegistry preserving format
+- [X] T030 [P] [Test] Add test in tests/unit/registry.test.ts for filterRegistry with selected IDs
+- [X] T031 [P] [Test] Add test in tests/unit/registry.test.ts for filterRegistry excluding empty plugins
 
-**Checkpoint**: Registry operations ported, tested, and working with existing registry.json files
+**Checkpoint**: ✅ Registry operations ported, tested, and working with existing registry.json files (26 tests passing)
 
 ---
 
