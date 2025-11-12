@@ -1,0 +1,55 @@
+# Source files (only ship dist/)
+src/
+tests/
+specs/
+
+# Configuration files
+tsconfig.json
+jest.config.js
+.gitignore
+.npmignore
+
+# Development files
+*.test.ts
+*.spec.ts
+test-*.ts
+
+# Build artifacts
+*.tsbuildinfo
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (legacy)
+curator.py
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Git
+.git/
+.gitignore
+
+# Testing
+coverage/
+.pytest_cache/
+htmlcov/
+
+# Temporary files
+*.tmp
+.env
+.env.*
+
+# Project specific
+registry.json
+active-config.json
+node_modules/

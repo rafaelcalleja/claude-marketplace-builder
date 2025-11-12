@@ -37,8 +37,16 @@ env/
 .DS_Store
 Thumbs.db
 
+# Node.js / TypeScript
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
 # Project specific
 registry.json
+active-config.json
+.active-config.json.tmp
 *.log
 .env
 .env.*
@@ -47,3 +55,4 @@ registry.json
 .pytest_cache/
 .coverage
 htmlcov/
+coverage/
