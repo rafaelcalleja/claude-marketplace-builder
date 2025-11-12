@@ -7,9 +7,7 @@ import tempfile
 import shutil
 import subprocess
 import typer
-from textual.app import App
-from textual.widgets import Header, Footer, Static
-from textual.reactive import reactive
+from simple_term_menu import TerminalMenu
 
 REGISTRY_FILE = Path("registry.json")
 
@@ -158,128 +156,386 @@ def discover_mcps(plugin_root: Path, plugin_json: dict) -> list[str]:
 
 # TUI Implementation
 
-def flatten_components(registry: dict) -> list[dict]:
-    """Flatten all components into selectable items."""
+def simple_multi_select(items, headers_info):
+    """Simple multi-select with hierarchical selection."""
+    import sys
+
+    selected = set()
+
+    while True:
+        print("\n" * 50)  # "Clear" screen with newlines
+        print("=" * 60)
+        print("Plugin Component Selector")
+        print("=" * 60)
+        print("(Select plugin name for ALL, type name for all of type)")
+        print()
+
+        for i, (item, id_or_group) in enumerate(items):
+            is_header = i in headers_info
+
+            if is_header:
+                # Check if it's selectable header (has group info)
+                if isinstance(id_or_group, list) and len(id_or_group) > 0:
+                    # Selectable header - check if all children selected
+                    all_selected = all(idx in selected for idx in id_or_group)
+                    mark = "[■]" if all_selected else "[□]"
+                    print(f"{i:3}. {mark} {item}")
+                else:
+                    # Non-selectable separator
+                    print(f"\n{item}")
+            else:
+                # Regular item
+                mark = "[x]" if i in selected else "[ ]"
+                print(f"{i:3}. {mark} {item}")
+
+        print()
+        print("-" * 60)
+        print("Enter numbers to toggle (comma-separated)")
+        print("Commands: 'done', 'quit', 'all', 'none'")
+        print("-" * 60)
+
+        try:
+            choice = input("Choice: ").strip()
+
+            if choice == 'quit':
+                return []
+            elif choice == 'done':
+                # Return IDs of selected items (not headers)
+                result = []
+                for i in sorted(selected):
+                    if i < len(items):
+                        _, item_id = items[i]
+                        if item_id and not isinstance(item_id, list):
+                            result.append(item_id)
+                return result
+            elif choice == 'all':
+                # Select all regular items
+                for i, (_, id_or_group) in enumerate(items):
+                    if i not in headers_info and id_or_group:
+                        selected.add(i)
+            elif choice == 'none':
+                selected = set()
+            else:
+                # Parse numbers
+                for num_str in choice.split(','):
+                    try:
+                        num = int(num_str.strip())
+                        if 0 <= num < len(items):
+                            _, id_or_group = items[num]
+
+                            # Check if it's a header with group
+                            if isinstance(id_or_group, list):
+                                # Toggle all items in group
+                                all_selected = all(idx in selected for idx in id_or_group)
+                                if all_selected:
+                                    # Deselect all
+                                    for idx in id_or_group:
+                                        selected.discard(idx)
+                                else:
+                                    # Select all
+                                    for idx in id_or_group:
+                                        selected.add(idx)
+                            elif id_or_group:
+                                # Regular item toggle
+                                if num in selected:
+                                    selected.remove(num)
+                                else:
+                                    selected.add(num)
+                    except (ValueError, IndexError):
+                        continue
+        except (KeyboardInterrupt, EOFError):
+            return []
+
+
+def create_plugin_selector(registry: dict) -> list[str]:
+    """Create a hierarchical multi-select menu for plugin components."""
+    try:
+        # Try terminal menu first
+        from simple_term_menu import TerminalMenu
+        return create_plugin_selector_tui(registry)
+    except Exception:
+        # Fallback to simple input-based selector
+        return create_plugin_selector_simple(registry)
+
+
+def create_plugin_selector_simple(registry: dict) -> list[str]:
+    """Simple fallback selector with hierarchical selection."""
     items = []
+    headers_info = set()  # Track which indices are headers
+    current_idx = 0
+
+    # Group items by plugin and type
+    from collections import defaultdict
+    grouped = defaultdict(lambda: defaultdict(list))
 
     for plugin in registry["plugins"]:
         plugin_name = plugin["name"]
 
         # Commands
         for cmd_path in plugin.get("commands", []):
-            items.append({
-                "plugin": plugin_name,
-                "type": "command",
+            grouped[plugin_name]["command"].append({
                 "name": Path(cmd_path).stem,
-                "path": cmd_path,
                 "id": f"{plugin_name}:command:{cmd_path}"
             })
 
         # Agents
         for agent_path in plugin.get("agents", []):
-            items.append({
-                "plugin": plugin_name,
-                "type": "agent",
+            grouped[plugin_name]["agent"].append({
                 "name": Path(agent_path).stem,
-                "path": agent_path,
                 "id": f"{plugin_name}:agent:{agent_path}"
             })
 
         # Skills
         for skill_path in plugin.get("skills", []):
-            items.append({
-                "plugin": plugin_name,
-                "type": "skill",
+            grouped[plugin_name]["skill"].append({
                 "name": Path(skill_path).name,
-                "path": skill_path,
                 "id": f"{plugin_name}:skill:{skill_path}"
             })
 
         # Hooks
         for idx, hook in enumerate(plugin.get("hooks", [])):
-            items.append({
-                "plugin": plugin_name,
-                "type": "hook",
+            grouped[plugin_name]["hook"].append({
                 "name": hook["event"],
-                "command": hook["command"],
                 "id": f"{plugin_name}:hook:{hook['event']}:{idx}"
             })
 
         # MCPs
         for mcp_name in plugin.get("mcps", []):
-            items.append({
-                "plugin": plugin_name,
-                "type": "mcp",
+            grouped[plugin_name]["mcp"].append({
                 "name": mcp_name,
                 "id": f"{plugin_name}:mcp:{mcp_name}"
             })
 
-    # Sort by plugin, type, name
-    items.sort(key=lambda x: (x["plugin"], x["type"], x["name"]))
+    # Build items list with hierarchical structure
+    for plugin_name in sorted(grouped.keys()):
+        plugin_start_idx = current_idx + 1  # Start after plugin header
+        plugin_indices = []  # All item indices for this plugin
 
-    return items
+        # Plugin header (will be selectable with group)
+        items.append((f"━━━ {plugin_name.upper()} ━━━", []))  # Placeholder, will update
+        headers_info.add(current_idx)
+        plugin_header_idx = current_idx
+        current_idx += 1
+
+        types = grouped[plugin_name]
+
+        # Commands
+        if "command" in types:
+            type_indices = []
+            items.append((f"  COMMANDS ({len(types['command'])})", []))  # Placeholder
+            headers_info.add(current_idx)
+            type_header_idx = current_idx
+            current_idx += 1
+
+            for item in sorted(types["command"], key=lambda x: x["name"]):
+                items.append((f"    {item['name']}", item["id"]))
+                type_indices.append(current_idx)
+                plugin_indices.append(current_idx)
+                current_idx += 1
+
+            # Update type header with its children indices
+            items[type_header_idx] = (items[type_header_idx][0], type_indices)
+
+        # Agents
+        if "agent" in types:
+            type_indices = []
+            items.append((f"  AGENTS ({len(types['agent'])})", []))  # Placeholder
+            headers_info.add(current_idx)
+            type_header_idx = current_idx
+            current_idx += 1
+
+            for item in sorted(types["agent"], key=lambda x: x["name"]):
+                items.append((f"    {item['name']}", item["id"]))
+                type_indices.append(current_idx)
+                plugin_indices.append(current_idx)
+                current_idx += 1
+
+            # Update type header with its children indices
+            items[type_header_idx] = (items[type_header_idx][0], type_indices)
+
+        # Skills
+        if "skill" in types:
+            type_indices = []
+            items.append((f"  SKILLS ({len(types['skill'])})", []))  # Placeholder
+            headers_info.add(current_idx)
+            type_header_idx = current_idx
+            current_idx += 1
+
+            for item in sorted(types["skill"], key=lambda x: x["name"]):
+                items.append((f"    {item['name']}", item["id"]))
+                type_indices.append(current_idx)
+                plugin_indices.append(current_idx)
+                current_idx += 1
+
+            # Update type header with its children indices
+            items[type_header_idx] = (items[type_header_idx][0], type_indices)
+
+        # Hooks
+        if "hook" in types:
+            type_indices = []
+            items.append((f"  HOOKS ({len(types['hook'])})", []))  # Placeholder
+            headers_info.add(current_idx)
+            type_header_idx = current_idx
+            current_idx += 1
+
+            for item in sorted(types["hook"], key=lambda x: x["name"]):
+                items.append((f"    {item['name']}", item["id"]))
+                type_indices.append(current_idx)
+                plugin_indices.append(current_idx)
+                current_idx += 1
+
+            # Update type header with its children indices
+            items[type_header_idx] = (items[type_header_idx][0], type_indices)
+
+        # MCPs
+        if "mcp" in types:
+            type_indices = []
+            items.append((f"  MCPs ({len(types['mcp'])})", []))  # Placeholder
+            headers_info.add(current_idx)
+            type_header_idx = current_idx
+            current_idx += 1
+
+            for item in sorted(types["mcp"], key=lambda x: x["name"]):
+                items.append((f"    {item['name']}", item["id"]))
+                type_indices.append(current_idx)
+                plugin_indices.append(current_idx)
+                current_idx += 1
+
+            # Update type header with its children indices
+            items[type_header_idx] = (items[type_header_idx][0], type_indices)
+
+        # Update plugin header with ALL its children indices
+        items[plugin_header_idx] = (items[plugin_header_idx][0], plugin_indices)
+
+    return simple_multi_select(items, headers_info)
 
 
-class ComponentList(Static):
-    """Flat list with checkboxes."""
+def create_plugin_selector_tui(registry: dict) -> list[str]:
+    """Create TUI with simple-term-menu (original version)."""
+    from simple_term_menu import TerminalMenu
 
-    cursor = reactive(0)
+    menu_entries = []
+    id_mapping = []
 
-    def __init__(self, items):
-        super().__init__()
-        self.items = items
-        self.selected = set()
+    # Group items by plugin and type
+    from collections import defaultdict
+    grouped = defaultdict(lambda: defaultdict(list))
 
-    def on_mount(self):
-        self.refresh_display()
+    for plugin in registry["plugins"]:
+        plugin_name = plugin["name"]
 
-    def refresh_display(self):
-        lines = []
-        for i, item in enumerate(self.items):
-            pointer = "→ " if i == self.cursor else "  "
-            checkbox = "[x]" if i in self.selected else "[ ]"
-            label = f"[{item['plugin']}] {item['type']}: {item['name']}"
-            lines.append(f"{pointer}{checkbox} {label}")
+        # Commands
+        for cmd_path in plugin.get("commands", []):
+            grouped[plugin_name]["command"].append({
+                "name": Path(cmd_path).stem,
+                "id": f"{plugin_name}:command:{cmd_path}"
+            })
 
-        self.update("\n".join(lines))
+        # Agents
+        for agent_path in plugin.get("agents", []):
+            grouped[plugin_name]["agent"].append({
+                "name": Path(agent_path).stem,
+                "id": f"{plugin_name}:agent:{agent_path}"
+            })
 
-    def on_key(self, event):
-        if event.key in ("up", "k"):
-            self.cursor = (self.cursor - 1) % len(self.items)
-            self.refresh_display()
+        # Skills
+        for skill_path in plugin.get("skills", []):
+            grouped[plugin_name]["skill"].append({
+                "name": Path(skill_path).name,
+                "id": f"{plugin_name}:skill:{skill_path}"
+            })
 
-        elif event.key in ("down", "j"):
-            self.cursor = (self.cursor + 1) % len(self.items)
-            self.refresh_display()
+        # Hooks
+        for idx, hook in enumerate(plugin.get("hooks", [])):
+            grouped[plugin_name]["hook"].append({
+                "name": hook["event"],
+                "id": f"{plugin_name}:hook:{hook['event']}:{idx}"
+            })
 
-        elif event.key == "space":
-            if self.cursor in self.selected:
-                self.selected.remove(self.cursor)
-            else:
-                self.selected.add(self.cursor)
-            self.refresh_display()
+        # MCPs
+        for mcp_name in plugin.get("mcps", []):
+            grouped[plugin_name]["mcp"].append({
+                "name": mcp_name,
+                "id": f"{plugin_name}:mcp:{mcp_name}"
+            })
 
-        elif event.key == "enter":
-            # Print selected IDs to stdout
-            for idx in sorted(self.selected):
-                print(self.items[idx]["id"])
-            self.app.exit()
+    # Build menu entries
+    for plugin_name in sorted(grouped.keys()):
+        # Plugin header (non-selectable)
+        menu_entries.append(None)
+        menu_entries.append(f"━━━ {plugin_name.upper()} ━━━")
+        id_mapping.extend([None, None])
 
-        elif event.key in ("q", "escape"):
-            self.app.exit()
+        types = grouped[plugin_name]
 
+        # Commands
+        if "command" in types:
+            menu_entries.append(f"  COMMANDS ({len(types['command'])})")
+            id_mapping.append(None)
+            for item in sorted(types["command"], key=lambda x: x["name"]):
+                menu_entries.append(f"    {item['name']}")
+                id_mapping.append(item["id"])
 
-class CuratorApp(App):
-    """Plugin Curator TUI."""
+        # Agents
+        if "agent" in types:
+            menu_entries.append(f"  AGENTS ({len(types['agent'])})")
+            id_mapping.append(None)
+            for item in sorted(types["agent"], key=lambda x: x["name"]):
+                menu_entries.append(f"    {item['name']}")
+                id_mapping.append(item["id"])
 
-    def __init__(self, items):
-        super().__init__()
-        self.items = items
+        # Skills
+        if "skill" in types:
+            menu_entries.append(f"  SKILLS ({len(types['skill'])})")
+            id_mapping.append(None)
+            for item in sorted(types["skill"], key=lambda x: x["name"]):
+                menu_entries.append(f"    {item['name']}")
+                id_mapping.append(item["id"])
 
-    def compose(self):
-        yield Header()
-        yield ComponentList(self.items)
-        yield Footer()
+        # Hooks
+        if "hook" in types:
+            menu_entries.append(f"  HOOKS ({len(types['hook'])})")
+            id_mapping.append(None)
+            for item in sorted(types["hook"], key=lambda x: x["name"]):
+                menu_entries.append(f"    {item['name']}")
+                id_mapping.append(item["id"])
+
+        # MCPs
+        if "mcp" in types:
+            menu_entries.append(f"  MCPs ({len(types['mcp'])})")
+            id_mapping.append(None)
+            for item in sorted(types["mcp"], key=lambda x: x["name"]):
+                menu_entries.append(f"    {item['name']}")
+                id_mapping.append(item["id"])
+
+    # Create terminal menu
+    terminal_menu = TerminalMenu(
+        menu_entries,
+        multi_select=True,
+        show_multi_select_hint=True,
+        multi_select_cursor="[x] ",
+        title="Plugin Component Selector\n[SPACE] Select  [ENTER] Confirm  [ESC] Cancel\n",
+        skip_empty_entries=True,
+        clear_screen=True,
+    )
+
+    # Show menu and get selected indices
+    selected_indices = terminal_menu.show()
+
+    if selected_indices is None:
+        return []
+
+    # Handle single selection (not a tuple)
+    if not isinstance(selected_indices, tuple):
+        selected_indices = (selected_indices,)
+
+    # Map back to component IDs
+    selected_ids = []
+    for idx in selected_indices:
+        if idx < len(id_mapping) and id_mapping[idx] is not None:
+            selected_ids.append(id_mapping[idx])
+
+    return selected_ids
 
 
 # CLI Commands
@@ -448,16 +704,12 @@ def select():
         typer.echo("Run 'add-marketplace' or 'add-plugin' first")
         raise typer.Exit(1)
 
-    # Flatten components
-    items = flatten_components(registry)
+    # Launch TUI and get selected components
+    selected_ids = create_plugin_selector(registry)
 
-    if not items:
-        typer.echo("⚠️  No components found")
-        raise typer.Exit(1)
-
-    # Launch TUI
-    curator_app = CuratorApp(items)
-    curator_app.run()
+    # Print selected IDs to stdout
+    for comp_id in selected_ids:
+        print(comp_id)
 
 
 if __name__ == "__main__":
