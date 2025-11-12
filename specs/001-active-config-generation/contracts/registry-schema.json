@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://claude-marketplace-builder.local/registry-schema.json",
+  "title": "Plugin Registry Schema",
+  "description": "Schema for both registry.json (full catalog) and active-config.json (filtered subset)",
+  "type": "object",
+  "required": ["version", "plugins"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version in semver major.minor format",
+      "pattern": "^\\d+\\.\\d+$",
+      "examples": ["1.0", "2.1"]
+    },
+    "plugins": {
+      "type": "array",
+      "description": "Array of plugin entries",
+      "items": {
+        "$ref": "#/definitions/Plugin"
+      }
+    }
+  },
+  "definitions": {
+    "Plugin": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique plugin identifier",
+          "minLength": 1,
+          "examples": ["superclaude", "claudekit-skills", "example-plugin"]
+        },
+        "source": {
+          "type": "string",
+          "description": "Absolute filesystem path or git URL to plugin source",
+          "examples": [
+            "/home/user/.claude/plugins/superclaude",
+            "https://github.com/org/plugin.git"
+          ]
+        },
+        "commands": {
+          "type": "array",
+          "description": "Array of relative paths to command markdown files",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "examples": [["commands/analyze.md", "commands/build.md"]]
+        },
+        "agents": {
+          "type": "array",
+          "description": "Array of relative paths to agent markdown files",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "examples": [["agents/refactoring-expert.md"]]
+        },
+        "skills": {
+          "type": "array",
+          "description": "Array of relative paths to skill directories",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "examples": [["skills/sequential-thinking", "skills/canvas-design"]]
+        },
+        "hooks": {
+          "type": "array",
+          "description": "Array of hook configurations",
+          "items": {
+            "$ref": "#/definitions/Hook"
+          },
+          "default": []
+        },
+        "mcps": {
+          "type": "array",
+          "description": "Array of MCP server names",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "examples": [["tavily-remote", "grep-mcp", "sequential-thinking"]]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Hook": {
+      "type": "object",
+      "required": ["event"],
+      "properties": {
+        "event": {
+          "type": "string",
+          "description": "Hook event name",
+          "minLength": 1,
+          "examples": ["UserPromptSubmit", "ToolCall", "PreResponse"]
+        },
+        "command": {
+          "type": "string",
+          "description": "Slash command to execute (if hook type is command)",
+          "examples": ["/superclaude:help", "/analyze"]
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
