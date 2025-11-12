@@ -11,7 +11,7 @@
     "build": "tsc",
     "start": "tsx src/index.tsx",
     "dev": "tsx watch src/index.tsx",
-    "select": "tsx src/select-blessed.ts"
+    "select": "tsx src/select-blessed-v3.ts"
   },
   "dependencies": {
     "@types/blessed": "^0.1.25",
