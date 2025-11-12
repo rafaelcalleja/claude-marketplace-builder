@@ -1,403 +1,341 @@
-# Tasks: Active Config Generation
+# Tasks: Python to TypeScript Migration
 
-**Input**: Design documents from `/specs/001-active-config-generation/`
-**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/registry-schema.json
+**Feature**: Migrate Plugin Curator from Python+Node.js to unified TypeScript
+**Branch**: `001-active-config-generation`
+**Input**: migration-research.md, plan.md, spec.md
 
-**Tests**: REQUIRED - Following TDD approach, tests must be written BEFORE implementation and must FAIL initially.
+**Migration Goal**: Consolidate curator.py (Python) and blessed TUI (Node.js) into a single TypeScript codebase while maintaining all existing functionality and adding new features.
 
-**Organization**: All three user stories (US1, US2, US3) are implemented together as they are interdependent and required for the complete feature.
+## Format: `- [ ] [TaskID] [P?] [Label] Description with file path`
 
-## Format: `[ID] [P?] [Story] Description`
-
-- **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: Which user story this task belongs to (US1, US2, US3)
+- **[P]**: Parallelizable (different files, no blocking dependencies)
+- **[Label]**: Task category or user story reference
 - Include exact file paths in descriptions
 
-## Path Conventions
+---
 
-Single project structure:
-- `src/` - TypeScript source files
-- `tests/` - Integration test scripts
-- Repository root for output files (registry.json, active-config.json)
+## Phase 1: Project Setup & Dependencies
+
+**Purpose**: Initialize TypeScript project structure and install dependencies
+
+- [ ] T001 Initialize TypeScript configuration in tsconfig.json with strict mode, ES2022 target, Node18 lib
+- [ ] T002 [P] Install core dependencies: commander@^11.0.0, simple-git@^3.20.0, fast-glob@^3.3.0, chalk@^5.0.0
+- [ ] T003 [P] Install dev dependencies: typescript@^5.0.0, @types/node@^18.0.0, @types/blessed@^0.1.0, jest@latest, tsx@latest
+- [ ] T004 [P] Configure jest.config.js for TypeScript with tsx, coverage thresholds 80%
+- [ ] T005 Create package.json bin entry pointing to dist/cli.js for global install
+- [ ] T006 [P] Create .npmignore to exclude src/, tests/, tsconfig.json from npm package
+- [ ] T007 [P] Update .gitignore to exclude dist/, coverage/, *.tsbuildinfo
+
+**Checkpoint**: TypeScript environment ready, dependencies installed, build/test infrastructure configured
 
 ---
 
-## Phase 1: Setup (Shared Infrastructure)
+## Phase 2: Core Library - Foundation (Week 1)
 
-**Purpose**: Create type definitions and project structure for filtering functionality
+**Purpose**: Port core library functionality from Python to TypeScript
 
-- [X] T001 Create src/types.ts with Registry, Plugin, Hook, TreeNode interfaces from data-model.md
-- [X] T002 [P] Verify test-integration.sh exists and runs successfully
+### Error Handling
 
-**Checkpoint**: Type definitions ready for import, test infrastructure validated
+- [ ] T008 [P] [Foundation] Create src/lib/errors.ts with CuratorError base class
+- [ ] T009 [P] [Foundation] Add RegistryError, GitError, FilesystemError, DiscoveryError classes in src/lib/errors.ts
 
----
+### Filesystem Utilities
 
-## Phase 2: Test Setup (TDD Foundation)
+- [ ] T010 [P] [Foundation] Create src/lib/filesystem.ts with atomicWrite function (temp file + rename pattern)
+- [ ] T011 [P] [Foundation] Add ensureDir function to src/lib/filesystem.ts (recursive mkdir with EEXIST handling)
+- [ ] T012 [P] [Foundation] Add readJSON and writeJSON utilities to src/lib/filesystem.ts
 
-**Purpose**: Write tests FIRST before any implementation - tests must FAIL initially
+### Type Definitions
 
-**⚠️ TDD APPROACH**: All tests below should FAIL when first written (no implementation exists yet)
+- [ ] T013 [Foundation] Enhance src/lib/types.ts with complete Plugin interface (name, source, commands, agents, skills, hooks, mcps)
+- [ ] T014 [P] [Foundation] Add Registry interface to src/lib/types.ts (version, plugins array)
+- [ ] T015 [P] [Foundation] Add Hook interface to src/lib/types.ts (event, command, matcher fields)
+- [ ] T016 [P] [Foundation] Add TreeNode interface to src/lib/types.ts (for TUI, already partially exists)
 
-**Coverage Target**: 85 test cases across all combinations
+### Unit Tests for Foundation
 
-### Unit Tests - Basic Filtering Logic (Foundation)
+- [ ] T017 [P] [Test] Create tests/unit/errors.test.ts testing error hierarchy and instanceof checks
+- [ ] T018 [P] [Test] Create tests/unit/filesystem.test.ts testing atomicWrite with temp file cleanup
+- [ ] T019 [P] [Test] Add test in tests/unit/filesystem.test.ts for ensureDir with existing directory
+- [ ] T020 [P] [Test] Add test in tests/unit/filesystem.test.ts for readJSON/writeJSON with malformed JSON
 
-- [ ] T003 [P] [US1] [US3] Write unit test for filterRegistry() in tests/unit/test-filter-registry.ts: verify filtering with 2 selected components
-- [ ] T004 [P] [US1] [US3] Write unit test for filterRegistry() in tests/unit/test-filter-registry.ts: verify empty selection returns no plugins
-- [ ] T005 [P] [US3] Write unit test for filterRegistry() in tests/unit/test-filter-registry.ts: verify version field preserved
-- [ ] T006 [P] [US3] Write unit test for filterRegistry() in tests/unit/test-filter-registry.ts: verify empty arrays for unselected types
-- [ ] T007 [P] [US2] Write unit test for filterRegistry() in tests/unit/test-filter-registry.ts: verify input registry not mutated
-
-### Unit Tests - Single Plugin Component Combinations (Parametrized)
-
-**📋 Note**: Create parametrized test suite in tests/unit/test-single-plugin-combinations.ts
-
-- [ ] T008 [P] [US1] [US3] Parametrized test (5 cases): Single type selection (COMMANDS | AGENTS | SKILLS | HOOKS | MCPS only)
-- [ ] T009 [P] [US1] [US3] Parametrized test (10 cases): Two types combinations (COMMANDS+AGENTS, COMMANDS+SKILLS, etc.)
-- [ ] T010 [P] [US1] [US3] Parametrized test (10 cases): Three types combinations (COMMANDS+AGENTS+SKILLS, etc.)
-- [ ] T011 [P] [US1] [US3] Parametrized test (5 cases): Four types combinations (all except one type)
-- [ ] T012 [P] [US1] [US3] Unit test: Plugin with ALL 5 types selected (complete plugin)
-- [ ] T013 [P] [US1] Unit test: Plugin with NOTHING selected → plugin omitted from output
-
-**Subtotal Single Plugin**: 6 test tasks covering 32 cases
-
-### Unit Tests - Multiple Plugins Combinations
-
-**📋 Note**: Create tests in tests/unit/test-multi-plugin-combinations.ts
-
-- [ ] T014 [P] [US1] [US3] Unit test: Plugin A (complete) + Plugin B (only COMMANDS)
-- [ ] T015 [P] [US1] [US3] Unit test: Plugin A (complete) + Plugin B (COMMANDS + AGENTS)
-- [ ] T016 [P] [US1] [US3] Unit test: Plugin A (only COMMANDS) + Plugin B (complete)
-- [ ] T017 [P] [US1] [US3] Unit test: Plugin A (only COMMANDS) + Plugin B (only COMMANDS) - same type both
-- [ ] T018 [P] [US1] [US3] Unit test: Plugin A (only COMMANDS) + Plugin B (only AGENTS) - different types
-- [ ] T019 [P] [US1] [US3] Unit test: Plugin A (COMMANDS+AGENTS) + Plugin B (SKILLS+HOOKS) - disjoint types
-- [ ] T020 [P] [US1] Unit test: Plugin A (complete) + Plugin B (nothing) → only A in output
-- [ ] T021 [P] [US1] Unit test: Plugin A (nothing) + Plugin B (COMMANDS) → only B in output
-
-**Subtotal Multiple Plugins**: 8 test tasks
-
-### Unit Tests - Three or More Plugins
-
-- [ ] T022 [P] [US1] [US3] Unit test: 3 plugins with mixed selections (A: complete, B: COMMANDS, C: AGENTS+SKILLS)
-- [ ] T023 [P] [US1] [US3] Unit test: 3 plugins, each with single different type (A: COMMANDS, B: AGENTS, C: SKILLS)
-- [ ] T024 [P] [US1] Unit test: 3 plugins, one with nothing selected → only 2 in output
-- [ ] T025 [P] [US1] [US3] Unit test: 10 plugins with mixed selections → validate performance < 50ms
-
-**Subtotal 3+ Plugins**: 4 test tasks
-
-### Unit Tests - Partial Selection Within Component Type
-
-- [ ] T026 [P] [US1] [US3] Unit test: Plugin has 10 COMMANDS → select only 2 → output has exactly 2 commands
-- [ ] T027 [P] [US1] [US3] Unit test: Plugin has 5 AGENTS → select only 1 → output has exactly 1 agent
-- [ ] T028 [P] [US1] [US3] Unit test: Plugin has 3 HOOKS → select all 3 → output has all 3 hooks
-
-**Subtotal Partial Selections**: 3 test tasks
-
-### Unit Tests - Hooks Special Cases (Array Index Handling)
-
-- [ ] T029 [P] [US1] [US3] Unit test: Plugin with multiple hooks same event (UserPromptSubmit:0, UserPromptSubmit:1) → ComponentID with correct index
-- [ ] T030 [P] [US1] [US3] Unit test: Select only second hook of three → index preserved in output
-
-**Subtotal Hooks**: 2 test tasks
-
-### Unit Tests - Metadata and Schema Preservation
-
-- [ ] T031 [P] [US3] Unit test: Plugin with relative `source` path → preserved exactly
-- [ ] T032 [P] [US3] Unit test: Plugin with absolute `source` path → preserved exactly
-- [ ] T033 [P] [US3] Unit test: Plugin WITHOUT `source` field → field omitted (optional)
-- [ ] T034 [P] [US3] Unit test: Registry with version "1.0" → active-config with version "1.0"
-- [ ] T035 [P] [US3] Unit test: Registry with version "2.5" → active-config with version "2.5"
-
-**Subtotal Metadata**: 5 test tasks
-
-### Unit Tests - Empty Arrays Edge Cases
-
-- [ ] T036 [P] [US3] Unit test: Plugin without COMMANDS in registry → `commands: []` in output (not undefined)
-- [ ] T037 [P] [US3] Unit test: Plugin has COMMANDS but none selected → `commands: []` in output
-
-**Subtotal Empty Arrays**: 2 test tasks
-
-### Unit Tests - File Write Operations
-
-- [ ] T038 [P] [US1] Write unit test for writeActiveConfig() in tests/unit/test-write-config.ts: verify file created with correct content
-- [ ] T039 [P] [US1] Write unit test for writeActiveConfig() in tests/unit/test-write-config.ts: verify atomic write pattern (temp file + rename)
-- [ ] T040 [P] [US1] Write unit test for writeActiveConfig() in tests/unit/test-write-config.ts: verify temp file cleanup on success
-- [ ] T041 [P] [US1] Write unit test for writeActiveConfig() in tests/unit/test-write-config.ts: verify temp file cleanup on error
-- [ ] T042 [P] [US2] Write unit test for writeActiveConfig() in tests/unit/test-write-config.ts: verify registry.json never written to
-
-**Subtotal File Write**: 5 test tasks
-
-### Integration Tests - Section-Wide Selection
-
-- [ ] T043 [US1] [US3] Integration test in test-integration.sh: Select ALL COMMANDS category → all commands included
-- [ ] T044 [US1] [US3] Integration test in test-integration.sh: Select ALL AGENTS category → all agents included
-- [ ] T045 [US1] [US3] Integration test in test-integration.sh: Select ALL SKILLS category → all skills included
-- [ ] T046 [US1] [US3] Integration test in test-integration.sh: Select ALL HOOKS category → all hooks included
-- [ ] T047 [US1] [US3] Integration test in test-integration.sh: Select ALL MCPS category → all mcps included
-
-**Subtotal Section Selection**: 5 test tasks
-
-### Integration Tests - Plugin-Wide Selection
-
-- [ ] T048 [US1] [US3] Integration test in test-integration.sh: Select complete plugin from UI (single click) → all components included
-
-**Subtotal Plugin Selection**: 1 test task
-
-### Integration Tests - Core Workflows
-
-- [ ] T049 [US1] Integration test in test-integration.sh: Select items from UI → verify active-config.json exists with correct content
-- [ ] T050 [US2] Integration test in test-integration.sh: Checksum registry.json → run select → verify checksum unchanged
-- [ ] T051 [US3] Integration test in test-integration.sh: Generate active-config.json → validate against contracts/registry-schema.json
-- [ ] T052 [US1] Integration test in test-integration.sh: Edge case - quit with Q key → verify no file written
-- [ ] T053 [US1] Integration test in test-integration.sh: Edge case - empty selection + ENTER → verify no file written
-- [ ] T054 [US1] Integration test in test-integration.sh: Overwrite existing active-config.json → old file replaced
-- [ ] T055 [US2] Integration test in test-integration.sh: Run npm run select twice → registry.json unchanged both times
-
-**Subtotal Core Workflows**: 7 test tasks
-
-### Integration Tests - Error Handling
-
-- [ ] T056 [US1] Integration test in test-integration.sh: Missing registry.json → error message "Registry file not found..."
-- [ ] T057 [US1] Integration test in test-integration.sh: Malformed registry.json → JSON parse error shown
-- [ ] T058 [US1] Integration test in test-integration.sh: Filesystem permissions error → EACCES message
-- [ ] T059 [US1] Integration test in test-integration.sh: Disk full simulation → ENOSPC message
-
-**Subtotal Error Handling**: 4 test tasks
-
-### Integration Tests - Schema Validation
-
-- [ ] T060 [US3] Integration test in test-integration.sh: Validate both registry.json and active-config.json pass same schema
-- [ ] T061 [US3] Integration test in test-integration.sh: Verify empty arrays present for unselected types in output
-
-**Subtotal Schema**: 2 test tasks
-
-**Phase 2 Total**: 59 test tasks covering 85+ test cases
-
-**Checkpoint**: All tests written and FAILING (as expected) - ready for implementation
+**Checkpoint**: Foundation library complete with error handling, filesystem utilities, and type definitions
 
 ---
 
-## Phase 3: Foundational Implementation (Core Logic)
+## Phase 3: Registry Operations (Week 1)
 
-**Purpose**: Implement core functions to make Phase 2 tests PASS
+**Purpose**: Port registry management from curator.py to TypeScript
 
-**⚠️ CRITICAL**: Run tests after each implementation task - tests should gradually turn GREEN
+- [ ] T021 [Registry] Create src/lib/registry.ts with loadRegistry function reading registry.json
+- [ ] T022 [P] [Registry] Add saveRegistry function to src/lib/registry.ts with atomicWrite
+- [ ] T023 [P] [Registry] Add validateRegistry function to src/lib/registry.ts checking version and plugins array
+- [ ] T024 [P] [Registry] Add filterRegistry function to src/lib/registry.ts (port from select-blessed-v3.ts)
+- [ ] T025 [P] [Registry] Add mergePlugins function to src/lib/registry.ts for handling duplicate plugins
 
-- [ ] T062 [US1] [US2] [US3] Implement filterRegistry() function skeleton in src/select-blessed-v3.ts (empty function returning empty registry)
-- [ ] T063 [US1] Implement filterRegistry() core logic: Set-based lookup and component ID parsing
-- [ ] T064 [US3] Implement filterRegistry() schema preservation: version, plugin.name, plugin.source fields
-- [ ] T065 [US3] Implement filterRegistry() empty arrays for unselected component types
-- [ ] T066 [US3] Implement filterRegistry() plugin exclusion when zero components selected
-- [ ] T067 [US2] Verify filterRegistry() immutability: creates new objects, never mutates input
-- [ ] T068 [US1] Implement writeActiveConfig() function skeleton in src/select-blessed-v3.ts (empty function)
-- [ ] T069 [US1] Implement writeActiveConfig() atomic write: write to temp file
-- [ ] T070 [US1] Implement writeActiveConfig() atomic rename: rename temp to final file
-- [ ] T071 [US1] Implement writeActiveConfig() error handling: cleanup temp file on failure
-- [ ] T072 [US1] Add error handling for malformed registry.json with JSON.parse try-catch
-- [ ] T073 [US1] Add error handling for filesystem errors (EACCES, ENOSPC, etc.)
+### Unit Tests for Registry
 
-**Checkpoint**: All Phase 2 unit tests should now PASS - foundation complete
+- [ ] T026 [P] [Test] Create tests/unit/registry.test.ts testing loadRegistry with valid registry.json
+- [ ] T027 [P] [Test] Add test in tests/unit/registry.test.ts for loadRegistry with missing file (throw RegistryError)
+- [ ] T028 [P] [Test] Add test in tests/unit/registry.test.ts for loadRegistry with malformed JSON
+- [ ] T029 [P] [Test] Add test in tests/unit/registry.test.ts for saveRegistry preserving format
+- [ ] T030 [P] [Test] Add test in tests/unit/registry.test.ts for filterRegistry with selected IDs
+- [ ] T031 [P] [Test] Add test in tests/unit/registry.test.ts for filterRegistry excluding empty plugins
 
----
-
-## Phase 4: TUI Integration (All User Stories)
-
-**Purpose**: Integrate filtering and file write functions into the blessed TUI
-
-**User Story 1 (P1)**: Filter Registry from Visual Selection
-**User Story 2 (P2)**: Preserve Catalog Integrity
-**User Story 3 (P3)**: Format Compatibility
-
-**Combined Goal**: Users can generate active-config.json from TUI selections, registry.json remains unmodified, and output uses identical schema structure.
-
-**Independent Test**: Run `npm run select`, select components, press ENTER, verify all Phase 2 integration tests PASS.
-
-### Type Integration
-
-- [ ] T074 [US1] [US2] [US3] Import Registry, Plugin, TreeNode types from src/types.ts into src/select-blessed-v3.ts
-
-### TUI Selection Logic (US1 + US2 + US3)
-
-- [ ] T075 [US1] [US2] Collect selected component IDs from TUI state into Set<string> when user presses ENTER
-- [ ] T076 [US1] [US2] Call filterRegistry() with registry object and selected IDs Set
-- [ ] T077 [US1] [US2] Call writeActiveConfig() with filtered registry to write active-config.json
-- [ ] T078 [US1] Add success message "✓ Generated active-config.json" after successful write
-- [ ] T079 [US1] Handle empty selection case (exit silently if selectedIds.size === 0, no file write)
-
-### Code Review & Validation (US2 + US3)
-
-- [ ] T080 [US2] Code review: Verify filterRegistry() creates new objects, never mutates input registry
-- [ ] T081 [US2] Code review: Verify writeActiveConfig() only writes to active-config.json and .active-config.json.tmp
-- [ ] T082 [US2] Document read-only guarantee in quickstart.md troubleshooting section
-
-**Checkpoint**: All three user stories complete - full feature functional, all Phase 2 tests should PASS
+**Checkpoint**: Registry operations ported, tested, and working with existing registry.json files
 
 ---
 
-## Phase 5: Polish & Production Readiness
+## Phase 4: Git Operations (Week 1-2)
 
-**Purpose**: Final validation, documentation, and production hardening
+**Purpose**: Port git clone/operations from curator.py using simple-git
 
-### Documentation & Compliance
+- [ ] T032 [Git] Create src/lib/git-ops.ts with cloneRepository function using simple-git
+- [ ] T033 [P] [Git] Add progress reporting to cloneRepository in src/lib/git-ops.ts using chalk
+- [ ] T034 [P] [Git] Add isGitRepository function to src/lib/git-ops.ts checking .git directory
+- [ ] T035 [P] [Git] Add getRepositoryInfo function to src/lib/git-ops.ts (remote URL, branch, commit)
 
-- [ ] T083 [US1] [US2] [US3] Update quickstart.md examples with real plugin names from test registry
-- [ ] T084 [US1] [US2] [US3] Verify src/select-blessed-v3.ts stays under 500 lines (constitution compliance)
-- [ ] T085 [US1] [US2] [US3] Run full test suite: unit tests + integration tests (all should PASS)
-- [ ] T086 [US1] [US2] [US3] Manual smoke test: Run `npm run select` with real registry and verify end-to-end flow
+### Unit Tests for Git Operations
 
-**Checkpoint**: Feature complete, all tests passing, production-ready
+- [ ] T036 [P] [Test] Create tests/unit/git-ops.test.ts with mock for cloneRepository
+- [ ] T037 [P] [Test] Add test in tests/unit/git-ops.test.ts for cloneRepository error handling
+- [ ] T038 [P] [Test] Add test in tests/unit/git-ops.test.ts for isGitRepository with valid/invalid repos
 
----
-
-## Dependencies & Execution Order
-
-### Phase Dependencies (TDD Workflow)
-
-- **Setup (Phase 1)**: No dependencies - can start immediately (T001-T002)
-- **Test Setup (Phase 2)**: Depends on Setup (T001) - Write ALL tests BEFORE implementation (T003-T061)
-  - **⚠️ CRITICAL**: All 59 test tasks should FAIL at this point (no implementation exists)
-  - **Coverage**: 85+ test cases across all component combinations
-- **Foundational Implementation (Phase 3)**: Depends on Test Setup complete - Implement core functions (T062-T073)
-  - **Goal**: Make Phase 2 unit tests gradually turn GREEN
-- **TUI Integration (Phase 4)**: Depends on Foundational passing tests - Wire functions into TUI (T074-T082)
-  - **Goal**: Make Phase 2 integration tests PASS
-- **Polish (Phase 5)**: Depends on all tests passing - Final validation and docs (T083-T086)
-
-### Within Phase 2 (Test Setup) - TDD Foundation
-
-**Parallel Opportunities**:
-- T003-T007: Basic filtering unit tests (5 parallel)
-- T008-T042: All specialized unit tests can be written in parallel (35 parallel)
-- T043-T061: All integration tests can be written in parallel (19 parallel)
-
-**Key Rule**: ALL 59 test tasks must FAIL initially - do not implement any functions yet
-
-### Within Phase 3 (Foundational Implementation)
-
-**Sequential Dependencies**:
-1. T062: Create filterRegistry() skeleton (empty function)
-2. T063-T066: Implement filterRegistry() logic incrementally (watch unit tests turn GREEN)
-3. T067: Verify immutability (code review)
-4. T068: Create writeActiveConfig() skeleton (empty function)
-5. T069-T071: Implement writeActiveConfig() logic (watch unit tests turn GREEN)
-6. T072-T073: Add error handling
-
-**Testing Strategy**: Run `npm test` after each task to see tests gradually PASS
-
-### Within Phase 4 (TUI Integration)
-
-**Sequential Dependencies**:
-1. T074: Import types (must be first)
-2. T075-T079: Wire TUI to core functions (sequential integration)
-3. T080-T082: Code review and documentation (final validation)
-
-**Testing Strategy**: Run integration tests from Phase 2 to verify end-to-end flow
-
-### Within Phase 5 (Polish)
-
-**Sequential**: T083-T086 should be executed in order (docs → compliance → tests → manual validation)
+**Checkpoint**: Git operations working with progress reporting and error handling
 
 ---
 
-## Parallel Example: Phase 2 - Writing Unit Tests
+## Phase 5: Discovery Command (Week 2)
 
-```bash
-# Launch all filterRegistry() unit tests in parallel:
-Task: "Write unit test: verify filtering with 2 selected components" (T003)
-Task: "Write unit test: verify empty selection returns no plugins" (T004)
-Task: "Write unit test: verify version field preserved" (T005)
-Task: "Write unit test: verify empty arrays for unselected types" (T006)
-Task: "Write unit test: verify input registry not mutated" (T007)
+**Purpose**: Port curator.py discover command to TypeScript
 
-# Launch all writeActiveConfig() unit tests in parallel:
-Task: "Write unit test: verify file created with correct content" (T008)
-Task: "Write unit test: verify atomic write pattern" (T009)
-Task: "Write unit test: verify temp file cleanup on success" (T010)
-Task: "Write unit test: verify temp file cleanup on error" (T011)
-Task: "Write unit test: verify registry.json never written to" (T012)
-```
+- [ ] T039 [Discover] Create src/commands/discover.ts with discoverPlugins function
+- [ ] T040 [Discover] Implement plugin directory scanning in src/commands/discover.ts using fs.readdir
+- [ ] T041 [P] [Discover] Add component discovery in src/commands/discover.ts using fast-glob for commands/**/*.md
+- [ ] T042 [P] [Discover] Add agent discovery in src/commands/discover.ts using fast-glob for agents/**/*.md
+- [ ] T043 [P] [Discover] Add skill discovery in src/commands/discover.ts using fast-glob for skills/**/*
+- [ ] T044 [P] [Discover] Add hook discovery in src/commands/discover.ts parsing .claude/hooks.json
+- [ ] T045 [P] [Discover] Add MCP discovery in src/commands/discover.ts parsing claude_desktop_config.json
+- [ ] T046 [Discover] Add output formatting in src/commands/discover.ts with chalk (success/info/error colors)
 
----
+### Unit Tests for Discover
 
-## Parallel Example: Phase 5 - Edge Case Tests
+- [ ] T047 [P] [Test] Create tests/unit/discover.test.ts with fixture plugin directory
+- [ ] T048 [P] [Test] Add test in tests/unit/discover.test.ts for discovering commands
+- [ ] T049 [P] [Test] Add test in tests/unit/discover.test.ts for discovering multiple component types
+- [ ] T050 [P] [Test] Add test in tests/unit/discover.test.ts for empty directory (no plugins found)
 
-```bash
-# Launch all edge case tests in parallel:
-Task: "Add test: Select entire section (all COMMANDS)" (T038)
-Task: "Add test: Select from multiple plugins" (T039)
-Task: "Add test: Validate both files against same schema" (T040)
-Task: "Add test: Handle missing registry.json" (T041)
-Task: "Add test: Handle malformed JSON" (T042)
-```
+**Checkpoint**: Discover command working, finding all component types in plugin directories
 
 ---
 
-## Implementation Strategy (TDD Approach)
+## Phase 6: Add-Plugin Command (Week 2)
 
-### All User Stories Required for MVP
+**Purpose**: Port curator.py add-plugin command to TypeScript
 
-Since US1, US2, and US3 are interdependent, they are implemented together using TDD:
+- [ ] T051 [AddPlugin] Create src/commands/add-plugin.ts with addPlugin function
+- [ ] T052 [AddPlugin] Add git URL validation in src/commands/add-plugin.ts (https/git/ssh formats)
+- [ ] T053 [AddPlugin] Add local path support in src/commands/add-plugin.ts for non-git plugins
+- [ ] T054 [AddPlugin] Integrate cloneRepository from git-ops in src/commands/add-plugin.ts
+- [ ] T055 [AddPlugin] Integrate discoverPlugins on cloned repo in src/commands/add-plugin.ts
+- [ ] T056 [AddPlugin] Add plugin to registry using mergePlugins in src/commands/add-plugin.ts
+- [ ] T057 [P] [AddPlugin] Add conflict detection in src/commands/add-plugin.ts (duplicate plugin names)
+- [ ] T058 [AddPlugin] Add user prompts for overwrite/skip in src/commands/add-plugin.ts
 
-1. **Phase 1: Setup** → Type definitions and test infrastructure (T001-T002) - 15 min
-2. **Phase 2: Test Setup** → Write ALL tests FIRST, all should FAIL (T003-T061) - 3 hours
-3. **Phase 3: Foundational Implementation** → Implement core functions, watch tests turn GREEN (T062-T073) - 2 hours
-4. **Phase 4: TUI Integration** → Wire functions to TUI, integration tests should PASS (T074-T082) - 1 hour
-5. **Phase 5: Polish** → Documentation and final validation (T083-T086) - 30 min
+### Unit Tests for Add-Plugin
 
-**MVP Deliverable**: Complete feature with all three user stories functional, fully tested, and validated.
+- [ ] T059 [P] [Test] Create tests/unit/add-plugin.test.ts with mock git operations
+- [ ] T060 [P] [Test] Add test in tests/unit/add-plugin.test.ts for valid git URL
+- [ ] T061 [P] [Test] Add test in tests/unit/add-plugin.test.ts for duplicate plugin detection
+- [ ] T062 [P] [Test] Add test in tests/unit/add-plugin.test.ts for local path addition
 
-**Total Estimated Time**: ~6.75 hours for complete feature (includes comprehensive 85+ test case coverage)
-
-### TDD Quality Gates
-
-- ✅ After Phase 1: Types defined, test infrastructure validated
-- ✅ After Phase 2: All tests written and FAILING (this is expected and correct!)
-- ✅ After Phase 3: All Phase 2 unit tests PASSING, core functions working
-- ✅ After Phase 4: All Phase 2 integration tests PASSING, end-to-end flow working
-- ✅ After Phase 5: All edge cases covered, comprehensive test coverage
-- ✅ After Phase 6: Production-ready with complete documentation
-
-### Single Developer TDD Workflow
-
-**Red → Green → Refactor Cycle**:
-
-1. **RED** (Phase 2): Write tests that FAIL
-   ```bash
-   npm test  # All tests should FAIL - this is correct!
-   ```
-
-2. **GREEN** (Phase 3): Write minimal code to make tests PASS
-   ```bash
-   # After T063: Implement filterRegistry() core logic
-   npm test  # Some filterRegistry() tests turn GREEN
-
-   # After T069: Implement writeActiveConfig() atomic write
-   npm test  # Some writeActiveConfig() tests turn GREEN
-   ```
-
-3. **REFACTOR** (Phase 4-5): Improve code while keeping tests GREEN
-   ```bash
-   # After Phase 4: All integration tests should PASS
-   npm test && ./test-integration.sh  # Everything GREEN!
-   ```
+**Checkpoint**: Add-plugin command working for both git and local plugins with conflict handling
 
 ---
 
-## Notes
+## Phase 7: CLI Entry Point (Week 2)
 
-- **TDD Approach**: Tests are written FIRST (Phase 2) before any implementation (Phase 3+)
-- **All user stories are required**: US1, US2, US3 implemented together across all phases
-- **Test-First Mindset**: Phase 2 tests should all FAIL initially - this validates the tests work
-- **Comprehensive Coverage**: 85+ test cases covering all plugin component combinations
-- [P] tasks = different files/independent operations, no dependencies
-- [Story] labels show which user story requirements each task satisfies
-- **Test Framework**: TypeScript unit tests + bash integration tests in test-integration.sh
-- **Parametrized Tests**: Used to efficiently cover 32 single-plugin combinations
-- Constitution compliance: src/types.ts extraction keeps select-blessed-v3.ts under 500 lines
-- No new dependencies required per research.md findings
-- Performance target: < 50ms filtering for 10 plugins with 100 components
-- File write target: < 10ms for active-config.json generation
-- Schema compatibility: Both registry.json and active-config.json validate against contracts/registry-schema.json
-- **Total Tasks**: 86 tasks (59 test tasks covering 85+ cases, 27 implementation/validation tasks)
-- **Test Coverage**: 69% of tasks are tests (59/86) ensuring robust quality
+**Purpose**: Create main CLI router using commander
+
+- [ ] T063 [CLI] Create src/cli.ts with commander program setup (name, description, version)
+- [ ] T064 [P] [CLI] Add discover command registration in src/cli.ts calling discover.ts
+- [ ] T065 [P] [CLI] Add add-plugin command registration in src/cli.ts with URL/path argument
+- [ ] T066 [P] [CLI] Add select command registration in src/cli.ts calling existing blessed TUI
+- [ ] T067 [CLI] Add global error handler in src/cli.ts catching CuratorError types
+- [ ] T068 [P] [CLI] Add --version flag in src/cli.ts reading from package.json
+- [ ] T069 [P] [CLI] Add --help generation in src/cli.ts with usage examples
+- [ ] T070 [CLI] Create bin/curator shebang script: #!/usr/bin/env node, require('../dist/cli.js')
+
+**Checkpoint**: CLI working with all commands routed correctly, help text generated
+
+---
+
+## Phase 8: Integration with Blessed TUI (Week 2)
+
+**Purpose**: Integrate existing blessed TUI with new TypeScript commands
+
+- [ ] T071 [TUI] Create src/commands/select.ts wrapping existing blessed-selector.ts
+- [ ] T072 [TUI] Refactor src/tui/blessed-selector.ts to import types from src/lib/types.ts
+- [ ] T073 [TUI] Refactor src/tui/blessed-selector.ts to import filterRegistry from src/lib/registry.ts
+- [ ] T074 [TUI] Update src/tui/blessed-selector.ts to use atomicWrite from src/lib/filesystem.ts
+- [ ] T075 [P] [TUI] Add error handling in src/tui/blessed-selector.ts using CuratorError classes
+
+**Checkpoint**: Blessed TUI integrated, using shared libraries, no code duplication
+
+---
+
+## Phase 9: Integration Tests (Week 3)
+
+**Purpose**: Port and expand integration tests from test-integration.sh
+
+- [ ] T076 [Test] Create tests/integration/test-discovery.ts simulating discover on fixture directory
+- [ ] T077 [P] [Test] Create tests/integration/test-add-plugin.ts with git clone mock
+- [ ] T078 [P] [Test] Create tests/integration/test-select-flow.ts using blessed simulation pattern
+- [ ] T079 [P] [Test] Create tests/integration/test-end-to-end.ts: discover → add → select → verify active-config.json
+- [ ] T080 [Test] Port existing test-blessed-simulation.ts to use new registry operations
+- [ ] T081 [P] [Test] Add Windows path compatibility test in tests/integration/test-cross-platform.ts
+- [ ] T082 [Test] Add performance benchmarks in tests/integration/test-performance.ts (< 1s per plugin discovery)
+
+**Checkpoint**: All integration tests passing, end-to-end workflow verified
+
+---
+
+## Phase 10: New Features - Apply Command (Week 4)
+
+**Purpose**: Implement new apply command to install selected components
+
+- [ ] T083 [Apply] Create src/commands/apply.ts with applyConfig function
+- [ ] T084 [Apply] Add active-config.json loading in src/commands/apply.ts
+- [ ] T085 [Apply] Add component installation logic in src/commands/apply.ts:
+  - [ ] T085a Copy commands to .claude/commands/
+  - [ ] T085b Copy agents to .claude/agents/
+  - [ ] T085c Install skills to appropriate directory
+  - [ ] T085d Update .claude/settings.json with hooks
+  - [ ] T085e Update claude_desktop_config.json with MCPs
+- [ ] T086 [P] [Apply] Add backup creation in src/commands/apply.ts before modifications
+- [ ] T087 [P] [Apply] Add collision detection in src/commands/apply.ts (existing files)
+- [ ] T088 [Apply] Add rollback mechanism in src/commands/apply.ts on error
+
+### Unit Tests for Apply
+
+- [ ] T089 [P] [Test] Create tests/unit/apply.test.ts with fixture directories
+- [ ] T090 [P] [Test] Add test in tests/unit/apply.test.ts for command installation
+- [ ] T091 [P] [Test] Add test in tests/unit/apply.test.ts for hooks update in settings.json
+- [ ] T092 [P] [Test] Add test in tests/unit/apply.test.ts for MCP update in config.json
+- [ ] T093 [P] [Test] Add test in tests/unit/apply.test.ts for rollback on error
+
+**Checkpoint**: Apply command working, components installed correctly, rollback functional
+
+---
+
+## Phase 11: New Features - Status Command (Week 4)
+
+**Purpose**: Implement status command to show active configuration
+
+- [ ] T094 [P] [Status] Create src/commands/status.ts with showStatus function
+- [ ] T095 [P] [Status] Add active-config.json reading in src/commands/status.ts
+- [ ] T096 [P] [Status] Add installed components detection in src/commands/status.ts (check .claude/ directories)
+- [ ] T097 [P] [Status] Add comparison logic in src/commands/status.ts (active-config vs installed)
+- [ ] T098 [P] [Status] Add formatted output in src/commands/status.ts using chalk (tables, colors)
+- [ ] T099 [P] [Status] Add statistics display in src/commands/status.ts (total components, by type, by plugin)
+
+### Unit Tests for Status
+
+- [ ] T100 [P] [Test] Create tests/unit/status.test.ts with fixture configurations
+- [ ] T101 [P] [Test] Add test in tests/unit/status.test.ts for matching config vs installed
+- [ ] T102 [P] [Test] Add test in tests/unit/status.test.ts for missing components detection
+- [ ] T103 [P] [Test] Add test in tests/unit/status.test.ts for orphaned components detection
+
+**Checkpoint**: Status command showing accurate state, detecting inconsistencies
+
+---
+
+## Phase 12: Build & Package (Week 3-4)
+
+**Purpose**: Configure TypeScript build and npm package
+
+- [ ] T104 Add build script in package.json: "tsc && chmod +x dist/cli.js"
+- [ ] T105 [P] Add test script in package.json: "jest --coverage"
+- [ ] T106 [P] Add prepublishOnly script in package.json running build and test
+- [ ] T107 Test npm pack locally and verify package contents
+- [ ] T108 [P] Test npm install -g from packed tarball
+- [ ] T109 Verify curator command works globally after install
+- [ ] T110 [P] Test npx curator without global install
+
+**Checkpoint**: Package builds correctly, installs globally, all commands work
+
+---
+
+## Phase 13: Documentation (Week 3-4)
+
+**Purpose**: Update documentation for TypeScript version
+
+- [ ] T111 [P] [Docs] Update README.md with npm install instructions (remove Python references)
+- [ ] T112 [P] [Docs] Add migration guide in MIGRATION.md for v1.x Python users
+- [ ] T113 [P] [Docs] Update quickstart.md with TypeScript development setup
+- [ ] T114 [P] [Docs] Add API documentation in docs/api.md for all exported functions
+- [ ] T115 [P] [Docs] Add troubleshooting section in README.md (common errors, solutions)
+- [ ] T116 [Docs] Create CHANGELOG.md documenting v2.0.0 changes
+
+**Checkpoint**: Documentation complete, migration path clear for users
+
+---
+
+## Phase 14: Polish & Release (Week 4)
+
+**Purpose**: Final testing, polish, and release preparation
+
+- [ ] T117 Run full test suite with 100% of tests passing
+- [ ] T118 [P] Verify code coverage meets 80% threshold
+- [ ] T119 [P] Run linter (eslint) and fix all warnings
+- [ ] T120 Test on Windows, macOS, Linux for cross-platform compatibility
+- [ ] T121 [P] Performance benchmark vs Python version (discover, registry ops)
+- [ ] T122 Add deprecation notice to curator.py with upgrade instructions
+- [ ] T123 [P] Create v2.0.0 git tag with release notes
+- [ ] T124 Publish to npm as @claude/curator@2.0.0
+
+**Checkpoint**: v2.0.0 released, fully functional, documented, tested
+
+---
+
+## Summary
+
+**Total Tasks**: 124
+**Estimated Timeline**: 4 weeks
+
+### Breakdown by Phase:
+- Phase 1 (Setup): 7 tasks
+- Phase 2 (Foundation): 13 tasks
+- Phase 3 (Registry): 11 tasks
+- Phase 4 (Git Ops): 7 tasks
+- Phase 5 (Discover): 12 tasks
+- Phase 6 (Add-Plugin): 12 tasks
+- Phase 7 (CLI): 8 tasks
+- Phase 8 (TUI Integration): 5 tasks
+- Phase 9 (Integration Tests): 7 tasks
+- Phase 10 (Apply Command): 11 tasks
+- Phase 11 (Status Command): 10 tasks
+- Phase 12 (Build & Package): 7 tasks
+- Phase 13 (Documentation): 6 tasks
+- Phase 14 (Polish & Release): 8 tasks
+
+### Parallelizable Tasks: 76 tasks marked with [P]
+
+### Dependencies:
+- Phase 2 (Foundation) must complete before Phase 3-6
+- Phase 7 (CLI) depends on Phase 5-6 commands
+- Phase 8 (TUI) depends on Phase 3 (Registry)
+- Phase 9 (Tests) depends on Phase 5-8
+- Phase 10-11 (New features) depend on Phase 7-8
+- Phase 12-14 can partially overlap with Phase 10-11
+
+### MVP Scope (Week 1-2):
+Focus on Phases 1-7 for minimal viable migration:
+- Foundation libraries (errors, filesystem, types)
+- Registry operations
+- Git operations
+- Discover command
+- Add-plugin command
+- CLI entry point
+
+This delivers parity with Python version, new features (apply, status) come in Week 3-4.
