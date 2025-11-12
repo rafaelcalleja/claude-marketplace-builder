@@ -47,7 +47,9 @@
       "Bash(uv run python:*)",
       "mcp__perplexity-ask__perplexity_ask",
       "Bash(npm install:*)",
-      "Bash(npm run select:*)"
+      "Bash(npm run select:*)",
+      "Bash(mcp__superflag__get_directives)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

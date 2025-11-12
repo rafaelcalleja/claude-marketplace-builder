@@ -1,0 +1,167 @@
+{
+  "version": "1.0",
+  "plugins": [
+    {
+      "name": "agent-sdk-dev",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/agent-sdk-dev",
+      "commands": [
+        "commands/new-sdk-app.md"
+      ],
+      "agents": [
+        "agents/agent-sdk-verifier-ts.md",
+        "agents/agent-sdk-verifier-py.md"
+      ],
+      "skills": [],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "pr-review-toolkit",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/pr-review-toolkit",
+      "commands": [
+        "commands/review-pr.md"
+      ],
+      "agents": [
+        "agents/pr-test-analyzer.md",
+        "agents/code-simplifier.md",
+        "agents/silent-failure-hunter.md",
+        "agents/comment-analyzer.md",
+        "agents/type-design-analyzer.md",
+        "agents/code-reviewer.md"
+      ],
+      "skills": [],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "commit-commands",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/commit-commands",
+      "commands": [
+        "commands/commit-push-pr.md",
+        "commands/clean_gone.md",
+        "commands/commit.md"
+      ],
+      "agents": [],
+      "skills": [],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "feature-dev",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/feature-dev",
+      "commands": [
+        "commands/feature-dev.md"
+      ],
+      "agents": [
+        "agents/code-explorer.md",
+        "agents/code-architect.md",
+        "agents/code-reviewer.md"
+      ],
+      "skills": [],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "security-guidance",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/security-guidance",
+      "commands": [],
+      "agents": [],
+      "skills": [],
+      "hooks": [
+        {
+          "event": "PreToolUse",
+          "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/security_reminder_hook.py"
+        }
+      ],
+      "mcps": []
+    },
+    {
+      "name": "code-review",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/code-review",
+      "commands": [
+        "commands/code-review.md"
+      ],
+      "agents": [],
+      "skills": [],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "explanatory-output-style",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/explanatory-output-style",
+      "commands": [],
+      "agents": [],
+      "skills": [],
+      "hooks": [
+        {
+          "event": "SessionStart",
+          "command": "${CLAUDE_PLUGIN_ROOT}/hooks-handlers/session-start.sh"
+        }
+      ],
+      "mcps": []
+    },
+    {
+      "name": "learning-output-style",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/learning-output-style",
+      "commands": [],
+      "agents": [],
+      "skills": [],
+      "hooks": [
+        {
+          "event": "SessionStart",
+          "command": "${CLAUDE_PLUGIN_ROOT}/hooks-handlers/session-start.sh"
+        }
+      ],
+      "mcps": []
+    },
+    {
+      "name": "frontend-design",
+      "source": "/tmp/curator-mp-lypd0k1v/plugins/frontend-design",
+      "commands": [],
+      "agents": [],
+      "skills": [
+        "skills/frontend-design"
+      ],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "claude-code-settings",
+      "source": "/tmp/curator-smki3xrk",
+      "commands": [
+        "commands/analyze.md",
+        "commands/constitution.md",
+        "commands/think-harder.md",
+        "commands/reflection-harder.md",
+        "commands/reflection.md",
+        "commands/specify.md",
+        "commands/clarify.md",
+        "commands/think-ultra.md",
+        "commands/translate.md",
+        "commands/tasks.md",
+        "commands/implement.md",
+        "commands/eureka.md"
+      ],
+      "agents": [
+        "agents/github-issue-fixer.md",
+        "agents/deep-reflector.md",
+        "agents/pr-reviewer.md",
+        "agents/kiro-assistant.md",
+        "agents/kiro-spec-creator.md",
+        "agents/command-creator.md",
+        "agents/kiro-feature-designer.md",
+        "agents/kiro-task-planner.md",
+        "agents/instruction-reflector.md",
+        "agents/insight-documenter.md",
+        "agents/ui-engineer.md",
+        "agents/kiro-task-executor.md"
+      ],
+      "skills": [],
+      "hooks": [],
+      "mcps": [
+        "exa",
+        "chrome"
+      ]
+    }
+  ]
+}

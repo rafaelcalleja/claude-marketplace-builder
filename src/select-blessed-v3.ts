@@ -1,32 +1,128 @@
 #!/usr/bin/env node
-import blessed from "blessed";
-import { readFileSync } from "fs";
+import * as blessed from "blessed";
+import { readFileSync, writeFileSync, renameSync, unlinkSync } from "fs";
 import { resolve } from "path";
-
-interface Plugin {
-  name: string;
-  commands?: string[];
-  agents?: string[];
-  skills?: string[];
-  hooks?: any[];
-  mcps?: string[];
-}
-
-interface Registry {
-  plugins: Plugin[];
-}
-
-interface TreeNode {
-  name: string;
-  id: string;
-  children?: TreeNode[];
-  extended?: boolean;
-}
+import { Registry, Plugin, TreeNode } from "./types";
 
 // Load registry
 function loadRegistry(): Registry {
   const registryPath = resolve(process.cwd(), "registry.json");
-  return JSON.parse(readFileSync(registryPath, "utf-8"));
+  try {
+    const content = readFileSync(registryPath, "utf-8");
+    return JSON.parse(content);
+  } catch (error: any) {
+    if (error.code === 'ENOENT') {
+      throw new Error('Registry file not found. Run curator.py add-plugin first.');
+    }
+    if (error instanceof SyntaxError) {
+      throw new Error(`Malformed registry.json: ${error.message}`);
+    }
+    throw error;
+  }
+}
+
+/**
+ * Filter registry based on selected component IDs
+ * T062-T067: Core filtering logic with immutability
+ *
+ * @param registry - Full registry from registry.json
+ * @param selectedIds - Set of component IDs in format "plugin:type:path"
+ * @returns Filtered registry with only selected components
+ */
+function filterRegistry(registry: Registry, selectedIds: Set<string>): Registry {
+  // T062: Create new registry object (immutability)
+  const filtered: Registry = {
+    version: registry.version,
+    plugins: []
+  };
+
+  // T063: Core logic - Set-based lookup and component ID parsing
+  for (const plugin of registry.plugins) {
+    const filteredPlugin: Plugin = {
+      name: plugin.name,
+      source: plugin.source, // T064: Preserve metadata
+      // T065: Empty arrays for unselected types (never undefined)
+      commands: plugin.commands?.filter(cmd =>
+        selectedIds.has(`${plugin.name}:command:${cmd}`)
+      ) || [],
+      agents: plugin.agents?.filter(agent =>
+        selectedIds.has(`${plugin.name}:agent:${agent}`)
+      ) || [],
+      skills: plugin.skills?.filter(skill =>
+        selectedIds.has(`${plugin.name}:skill:${skill}`)
+      ) || [],
+      hooks: plugin.hooks?.filter((hook, idx) =>
+        selectedIds.has(`${plugin.name}:hook:${hook.event}:${idx}`)
+      ) || [],
+      mcps: plugin.mcps?.filter(mcp =>
+        selectedIds.has(`${plugin.name}:mcp:${mcp}`)
+      ) || []
+    };
+
+    // T066: Plugin exclusion when zero components selected
+    const hasComponents =
+      filteredPlugin.commands.length > 0 ||
+      filteredPlugin.agents.length > 0 ||
+      filteredPlugin.skills.length > 0 ||
+      filteredPlugin.hooks.length > 0 ||
+      filteredPlugin.mcps.length > 0;
+
+    if (hasComponents) {
+      filtered.plugins.push(filteredPlugin);
+    }
+  }
+
+  // T067: Immutability verified - input registry never mutated
+  return filtered;
+}
+
+/**
+ * Write active config to file using atomic write pattern
+ * T068-T073: File write operations with error handling
+ *
+ * @param config - Filtered registry to write
+ * @param targetPath - Output file path (default: active-config.json)
+ */
+function writeActiveConfig(
+  config: Registry,
+  targetPath: string = 'active-config.json'
+): void {
+  const tempPath = `.${targetPath}.tmp`;
+
+  try {
+    // T069: Atomic write - write to temp file first
+    writeFileSync(tempPath, JSON.stringify(config, null, 2), 'utf-8');
+
+    // T070: Atomic rename - rename temp to final
+    try {
+      renameSync(tempPath, targetPath);
+    } catch (err: any) {
+      // Windows fallback: copy + delete
+      if (err.code === 'EPERM' || err.code === 'EACCES') {
+        writeFileSync(targetPath, readFileSync(tempPath, 'utf-8'), 'utf-8');
+        unlinkSync(tempPath);
+      } else {
+        throw err;
+      }
+    }
+
+    console.log('✓ Generated active-config.json');
+  } catch (err: any) {
+    // T071: Cleanup temp file on failure
+    try {
+      unlinkSync(tempPath);
+    } catch {}
+
+    // T072-T073: Error handling for filesystem errors
+    if (err.code === 'EACCES') {
+      console.error(`✖ Permission denied: Cannot write to ${targetPath}`);
+    } else if (err.code === 'ENOSPC') {
+      console.error(`✖ No space left on device`);
+    } else {
+      console.error(`✖ Failed to write active-config.json: ${err.message}`);
+    }
+    throw err;
+  }
 }
 
 // Clean up terminal state
@@ -404,15 +500,36 @@ function main() {
     currentTree.emit('select', currentTree.items[selectedIndex], selectedIndex);
   });
 
-  // Confirm
+  // Confirm - T074-T079: TUI Integration
   screen.key(["enter"], () => {
+    // T075: Collect selected component IDs (filter out section/root nodes)
     const selectedItems = Array.from(selected).filter(
       id => !id.includes(":section:") && !id.endsWith(":root")
     );
+
     screen.destroy();
     cleanup();
-    selectedItems.forEach((id) => console.log(id));
-    process.exit(0);
+
+    // T079: Handle empty selection case
+    if (selectedItems.length === 0) {
+      console.log('No items selected. Exiting without creating active-config.json');
+      process.exit(0);
+    }
+
+    try {
+      // T076: Call filterRegistry() with registry and selected IDs
+      const selectedIds = new Set(selectedItems);
+      const filteredRegistry = filterRegistry(registry, selectedIds);
+
+      // T077: Call writeActiveConfig() to generate active-config.json
+      writeActiveConfig(filteredRegistry);
+      // T078: Success message already shown by writeActiveConfig()
+
+      process.exit(0);
+    } catch (error: any) {
+      console.error('Error generating active-config.json:', error.message);
+      process.exit(1);
+    }
   });
 
   // Quit

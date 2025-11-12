@@ -33,15 +33,16 @@ function loadRegistry(): Registry {
 
 // Build flat list with hierarchy info
 function buildTree(registry: Registry): TreeItem[] {
-  const items: TreeItem[] = [];
+  const tempItems: TreeItem[] = [];
   let idCounter = 0;
 
+  // First pass: build tree structure
   for (const plugin of registry.plugins) {
     const pluginId = `item_${idCounter++}`;
     const childIds: string[] = [];
 
     // Plugin header
-    items.push({
+    tempItems.push({
       id: pluginId,
       label: `╔═══ ${plugin.name.toUpperCase()} ═══╗`,
       type: "plugin",
@@ -54,9 +55,9 @@ function buildTree(registry: Registry): TreeItem[] {
       const typeId = `item_${idCounter++}`;
       const typeChildren: string[] = [];
 
-      items.push({
+      tempItems.push({
         id: typeId,
-        label: `║ ⚙  COMMANDS (${plugin.commands.length})`,
+        label: `║ » COMMANDS (${plugin.commands.length})`,
         type: "type",
         children: [],
         parent: pluginId,
@@ -68,7 +69,7 @@ function buildTree(registry: Registry): TreeItem[] {
         const name = cmd.split("/").pop()?.replace(".md", "") || cmd;
         const fullId = `${plugin.name}:command:${cmd}`;
 
-        items.push({
+        tempItems.push({
           id: itemId,
           label: `║   └─ ${name}`,
           type: "item",
@@ -76,12 +77,12 @@ function buildTree(registry: Registry): TreeItem[] {
           depth: 2,
         });
 
-        (items.find((i) => i.id === itemId) as any).fullId = fullId;
+        (tempItems.find((i) => i.id === itemId) as any).fullId = fullId;
         typeChildren.push(itemId);
         childIds.push(itemId);
       }
 
-      items.find((i) => i.id === typeId)!.children = typeChildren;
+      tempItems.find((i) => i.id === typeId)!.children = typeChildren;
       childIds.push(typeId);
     }
 
@@ -90,9 +91,9 @@ function buildTree(registry: Registry): TreeItem[] {
       const typeId = `item_${idCounter++}`;
       const typeChildren: string[] = [];
 
-      items.push({
+      tempItems.push({
         id: typeId,
-        label: `║ 🤖 AGENTS (${plugin.agents.length})`,
+        label: `║ ↠ AGENTS (${plugin.agents.length})`,
         type: "type",
         children: [],
         parent: pluginId,
@@ -104,7 +105,7 @@ function buildTree(registry: Registry): TreeItem[] {
         const name = agent.split("/").pop()?.replace(".md", "") || agent;
         const fullId = `${plugin.name}:agent:${agent}`;
 
-        items.push({
+        tempItems.push({
           id: itemId,
           label: `║   └─ ${name}`,
           type: "item",
@@ -112,12 +113,12 @@ function buildTree(registry: Registry): TreeItem[] {
           depth: 2,
         });
 
-        (items.find((i) => i.id === itemId) as any).fullId = fullId;
+        (tempItems.find((i) => i.id === itemId) as any).fullId = fullId;
         typeChildren.push(itemId);
         childIds.push(itemId);
       }
 
-      items.find((i) => i.id === typeId)!.children = typeChildren;
+      tempItems.find((i) => i.id === typeId)!.children = typeChildren;
       childIds.push(typeId);
     }
 
@@ -126,9 +127,9 @@ function buildTree(registry: Registry): TreeItem[] {
       const typeId = `item_${idCounter++}`;
       const typeChildren: string[] = [];
 
-      items.push({
+      tempItems.push({
         id: typeId,
-        label: `║ ✨ SKILLS (${plugin.skills.length})`,
+        label: `║ ★ SKILLS (${plugin.skills.length})`,
         type: "type",
         children: [],
         parent: pluginId,
@@ -140,7 +141,7 @@ function buildTree(registry: Registry): TreeItem[] {
         const name = skill.split("/").pop() || skill;
         const fullId = `${plugin.name}:skill:${skill}`;
 
-        items.push({
+        tempItems.push({
           id: itemId,
           label: `║   └─ ${name}`,
           type: "item",
@@ -148,12 +149,12 @@ function buildTree(registry: Registry): TreeItem[] {
           depth: 2,
         });
 
-        (items.find((i) => i.id === itemId) as any).fullId = fullId;
+        (tempItems.find((i) => i.id === itemId) as any).fullId = fullId;
         typeChildren.push(itemId);
         childIds.push(itemId);
       }
 
-      items.find((i) => i.id === typeId)!.children = typeChildren;
+      tempItems.find((i) => i.id === typeId)!.children = typeChildren;
       childIds.push(typeId);
     }
 
@@ -162,9 +163,9 @@ function buildTree(registry: Registry): TreeItem[] {
       const typeId = `item_${idCounter++}`;
       const typeChildren: string[] = [];
 
-      items.push({
+      tempItems.push({
         id: typeId,
-        label: `║ 🪝 HOOKS (${plugin.hooks.length})`,
+        label: `║ ⚡ HOOKS (${plugin.hooks.length})`,
         type: "type",
         children: [],
         parent: pluginId,
@@ -175,21 +176,22 @@ function buildTree(registry: Registry): TreeItem[] {
         const hook = plugin.hooks[idx];
         const itemId = `item_${idCounter++}`;
         const fullId = `${plugin.name}:hook:${hook.event}:${idx}`;
+        const hookLabel = hook.command ? `${hook.event}:${hook.command}` : hook.event;
 
-        items.push({
+        tempItems.push({
           id: itemId,
-          label: `║   └─ ${hook.event}`,
+          label: `║   └─ ${hookLabel}`,
           type: "item",
           parent: typeId,
           depth: 2,
         });
 
-        (items.find((i) => i.id === itemId) as any).fullId = fullId;
+        (tempItems.find((i) => i.id === itemId) as any).fullId = fullId;
         typeChildren.push(itemId);
         childIds.push(itemId);
       }
 
-      items.find((i) => i.id === typeId)!.children = typeChildren;
+      tempItems.find((i) => i.id === typeId)!.children = typeChildren;
       childIds.push(typeId);
     }
 
@@ -198,9 +200,9 @@ function buildTree(registry: Registry): TreeItem[] {
       const typeId = `item_${idCounter++}`;
       const typeChildren: string[] = [];
 
-      items.push({
+      tempItems.push({
         id: typeId,
-        label: `║ 🔌 MCPs (${plugin.mcps.length})`,
+        label: `║ ⚙ MCPs (${plugin.mcps.length})`,
         type: "type",
         children: [],
         parent: pluginId,
@@ -211,7 +213,7 @@ function buildTree(registry: Registry): TreeItem[] {
         const itemId = `item_${idCounter++}`;
         const fullId = `${plugin.name}:mcp:${mcp}`;
 
-        items.push({
+        tempItems.push({
           id: itemId,
           label: `║   └─ ${mcp}`,
           type: "item",
@@ -219,27 +221,87 @@ function buildTree(registry: Registry): TreeItem[] {
           depth: 2,
         });
 
-        (items.find((i) => i.id === itemId) as any).fullId = fullId;
+        (tempItems.find((i) => i.id === itemId) as any).fullId = fullId;
         typeChildren.push(itemId);
         childIds.push(itemId);
       }
 
-      items.find((i) => i.id === typeId)!.children = typeChildren;
+      tempItems.find((i) => i.id === typeId)!.children = typeChildren;
       childIds.push(typeId);
     }
 
     // Close plugin box
-    items.push({
+    tempItems.push({
       id: `item_${idCounter++}`,
       label: `╚${"═".repeat(plugin.name.length + 8)}╝`,
       type: "plugin",
       depth: 0,
     });
 
-    items.find((i) => i.id === pluginId)!.children = childIds;
+    tempItems.find((i) => i.id === pluginId)!.children = childIds;
   }
 
+  // Second pass: calculate max width (adding 1 for the right ║ border)
+  let maxWidth = Math.max(
+    ...tempItems.map((item) => {
+      const plainLabel = item.label
+        .replace(/\{[^}]+\}/g, "")
+        .replace(/\{\/[^}]+\}/g, "");
+      // Add 1 for lines with ║ to account for the right border
+      return item.label.startsWith("║") ? plainLabel.length + 1 : plainLabel.length;
+    })
+  );
+
+  // Third pass: adjust all lines to have same width
+  const items = tempItems.map((item) => {
+    let label = item.label;
+
+    // Adjust header and footer to match maxWidth
+    if (label.startsWith("╔")) {
+      const pluginName = label.match(/╔═══ (.+) ═══╗/)?.[1] || "";
+      // Total: ╔ + (═ * left) + space + name + space + (═ * right) + ╗
+      // maxWidth = 1 + left + 1 + name.length + 1 + right + 1
+      // maxWidth = 4 + name.length + left + right
+      // left + right = maxWidth - 4 - name.length
+      const totalEquals = maxWidth - 4 - pluginName.length;
+      const leftEquals = Math.floor(totalEquals / 2);
+      const rightEquals = totalEquals - leftEquals;
+      label = `╔${"═".repeat(Math.max(0, leftEquals))} ${pluginName} ${"═".repeat(Math.max(0, rightEquals))}╗`;
+      return { ...item, label };
+    } else if (label.startsWith("╚")) {
+      label = `╚${"═".repeat(maxWidth - 2)}╝`;
+      return { ...item, label };
+    }
+
+    // For lines with ║, add right border and padding
+    if (label.startsWith("║")) {
+      const plainLabel = label
+        .replace(/\{[^}]+\}/g, "")
+        .replace(/\{\/[^}]+\}/g, "");
+      const currentWidth = plainLabel.length;
+      const paddingNeeded = maxWidth - currentWidth - 1;
+      const padding = " ".repeat(Math.max(0, paddingNeeded));
+      label = `${label}${padding}║`;
+    }
+
+    return { ...item, label };
+  });
+
   return items;
+}
+
+// Clean up terminal state
+function cleanup() {
+  // Restore cursor
+  process.stdout.write('\x1B[?25h');
+
+  // Restore normal terminal mode
+  if (process.stdin.isTTY && process.stdin.setRawMode) {
+    process.stdin.setRawMode(false);
+  }
+
+  // Clear screen and reset
+  process.stdout.write('\x1Bc');
 }
 
 // Main app
@@ -289,7 +351,11 @@ function main() {
     left: "center",
     width: "90%",
     height: "100%-8",
-    items: tree.map((item, idx) => {
+    items: tree.map((item) => {
+      // Skip checkbox for closing plugin border
+      if (item.type === "plugin" && item.label.startsWith("╚")) {
+        return `    ${item.label}`;
+      }
       const checkbox = selected.has(item.id) ? "{green-fg}[✓]{/green-fg}" : "[ ]";
       return `${checkbox} ${item.label}`;
     }),
@@ -328,8 +394,15 @@ function main() {
   list.focus();
 
   // Update list display
-  function updateList() {
+  function updateList(preserveSelection: boolean = true) {
+    const currentIndex = preserveSelection ? list.selected : 0;
+
     const items = tree.map((item) => {
+      // Skip checkbox for closing plugin border
+      if (item.type === "plugin" && item.label.startsWith("╚")) {
+        return `    ${item.label}`;
+      }
+
       const isSelected = selected.has(item.id);
       const hasChildren = item.children && item.children.length > 0;
       const allChildrenSelected =
@@ -346,6 +419,9 @@ function main() {
     });
 
     list.setItems(items);
+    if (preserveSelection) {
+      list.select(currentIndex);
+    }
     screen.render();
   }
 
@@ -355,6 +431,11 @@ function main() {
     const item = tree[idx];
 
     if (!item) return;
+
+    // Ignore closing plugin borders
+    if (item.type === "plugin" && item.label.startsWith("╚")) {
+      return;
+    }
 
     const isSelected = selected.has(item.id);
 
@@ -400,6 +481,7 @@ function main() {
       .filter(Boolean);
 
     screen.destroy();
+    cleanup();
     selectedItems.forEach((id) => console.log(id));
     process.exit(0);
   });
@@ -407,6 +489,7 @@ function main() {
   // Quit
   list.key(["q", "C-c"], () => {
     screen.destroy();
+    cleanup();
     process.exit(0);
   });
 
@@ -417,6 +500,7 @@ function main() {
 try {
   main();
 } catch (error) {
+  cleanup();
   console.error("Error:", error);
   process.exit(1);
 }

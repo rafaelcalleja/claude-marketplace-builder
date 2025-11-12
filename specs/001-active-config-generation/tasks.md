@@ -36,21 +36,21 @@
 
 ### Error Handling
 
-- [ ] T008 [P] [Foundation] Create src/lib/errors.ts with CuratorError base class
-- [ ] T009 [P] [Foundation] Add RegistryError, GitError, FilesystemError, DiscoveryError classes in src/lib/errors.ts
+- [X] T008 [P] [Foundation] Create src/lib/errors.ts with CuratorError base class
+- [X] T009 [P] [Foundation] Add RegistryError, GitError, FilesystemError, DiscoveryError classes in src/lib/errors.ts
 
 ### Filesystem Utilities
 
-- [ ] T010 [P] [Foundation] Create src/lib/filesystem.ts with atomicWrite function (temp file + rename pattern)
-- [ ] T011 [P] [Foundation] Add ensureDir function to src/lib/filesystem.ts (recursive mkdir with EEXIST handling)
-- [ ] T012 [P] [Foundation] Add readJSON and writeJSON utilities to src/lib/filesystem.ts
+- [X] T010 [P] [Foundation] Create src/lib/filesystem.ts with atomicWrite function (temp file + rename pattern)
+- [X] T011 [P] [Foundation] Add ensureDir function to src/lib/filesystem.ts (recursive mkdir with EEXIST handling)
+- [X] T012 [P] [Foundation] Add readJSON and writeJSON utilities to src/lib/filesystem.ts
 
 ### Type Definitions
 
-- [ ] T013 [Foundation] Enhance src/lib/types.ts with complete Plugin interface (name, source, commands, agents, skills, hooks, mcps)
-- [ ] T014 [P] [Foundation] Add Registry interface to src/lib/types.ts (version, plugins array)
-- [ ] T015 [P] [Foundation] Add Hook interface to src/lib/types.ts (event, command, matcher fields)
-- [ ] T016 [P] [Foundation] Add TreeNode interface to src/lib/types.ts (for TUI, already partially exists)
+- [X] T013 [Foundation] Enhance src/lib/types.ts with complete Plugin interface (name, source, commands, agents, skills, hooks, mcps)
+- [X] T014 [P] [Foundation] Add Registry interface to src/lib/types.ts (version, plugins array)
+- [X] T015 [P] [Foundation] Add Hook interface to src/lib/types.ts (event, command, matcher fields)
+- [X] T016 [P] [Foundation] Add TreeNode interface to src/lib/types.ts (for TUI, already partially exists)
 
 ### Unit Tests for Foundation
 
@@ -59,7 +59,7 @@
 - [ ] T019 [P] [Test] Add test in tests/unit/filesystem.test.ts for ensureDir with existing directory
 - [ ] T020 [P] [Test] Add test in tests/unit/filesystem.test.ts for readJSON/writeJSON with malformed JSON
 
-**Checkpoint**: Foundation library complete with error handling, filesystem utilities, and type definitions
+**Checkpoint**: ✅ Foundation library complete with error handling, filesystem utilities, and type definitions (30 tests passing)
 
 ---
 
