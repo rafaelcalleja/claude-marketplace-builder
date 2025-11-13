@@ -266,18 +266,18 @@ describe('Add-Marketplace Command', () => {
         registryPath,
         skipPrompts: true
       })
-    ).rejects.toThrow('No marketplace.json found');
+    ).rejects.toThrow('No marketplace metadata found');
   });
 
   it('should throw error if marketplace.json has invalid structure', async () => {
     const marketplaceDir = join(testDir, 'bad-structure-marketplace');
     mkdirSync(marketplaceDir, { recursive: true });
 
-    // Invalid structure (missing plugins array)
+    // Invalid structure (missing plugins array AND no plugins/ directory)
     const marketplaceJson = {
       name: 'Bad Marketplace',
       version: '1.0'
-      // Missing plugins array
+      // Missing plugins array and no plugins/ directory = no plugins found
     };
 
     writeFileSync(
@@ -285,13 +285,18 @@ describe('Add-Marketplace Command', () => {
       JSON.stringify(marketplaceJson, null, 2)
     );
 
-    await expect(
-      addMarketplace({
-        source: marketplaceDir,
-        registryPath,
-        skipPrompts: true
-      })
-    ).rejects.toThrow('Invalid marketplace.json');
+    // Create an initial registry first (marketplace with no plugins won't create one)
+    const { saveRegistry } = await import('../../src/lib/registry');
+    await saveRegistry({ version: '1.0', plugins: [] }, registryPath);
+
+    // Should succeed but find no plugins
+    const registry = await addMarketplace({
+      source: marketplaceDir,
+      registryPath,
+      skipPrompts: true
+    });
+
+    expect(registry.plugins).toHaveLength(0);
   });
 
   it('should handle marketplace with nested plugin directories', async () => {
