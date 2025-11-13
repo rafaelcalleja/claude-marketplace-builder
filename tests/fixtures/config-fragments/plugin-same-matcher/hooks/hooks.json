@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'First hook with Edit|Write matcher'"
+          },
+          {
+            "type": "command",
+            "command": "echo 'Second hook with Edit|Write matcher'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'PostToolUse hook with Edit|Write matcher'"
+          }
+        ]
+      }
+    ]
+  }
+}

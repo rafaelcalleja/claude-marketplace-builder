@@ -153,4 +153,39 @@ describe('Matcher Grouping Algorithm', () => {
     expect(result.hooks.SessionStart).toBeDefined();
     expect(result.hooks.PreToolUse).toBeDefined();
   });
+
+  it('should handle complex multi-plugin scenario', () => {
+    // T034-T035: Test case for empty string vs undefined normalization + multi-plugin grouping
+    const plugins: Plugin[] = [
+      {
+        name: 'plugin1',
+        source: '/plugin1',
+        hooks: [
+          { id: 'plugin1:PreToolUse:0', event: 'PreToolUse', config: { type: 'command', matcher: 'Edit|Write', command: 'security-check' }},
+          { id: 'plugin1:PreToolUse:1', event: 'PreToolUse', config: { type: 'command', matcher: 'Edit|Write', command: 'lint-check' }},
+          { id: 'plugin1:SessionStart:0', event: 'SessionStart', config: { type: 'command', command: 'init-session' }}
+        ]
+      },
+      {
+        name: 'plugin2',
+        source: '/plugin2',
+        hooks: [
+          { id: 'plugin2:PreToolUse:0', event: 'PreToolUse', config: { type: 'command', matcher: 'Edit|Write', command: 'format-check' }},
+          { id: 'plugin2:SessionStart:0', event: 'SessionStart', config: { type: 'command', matcher: '', command: 'setup-env' }}
+        ]
+      }
+    ];
+
+    const result = mergeHooks(plugins);
+
+    // PreToolUse: Should have 1 entry (all 3 hooks with same matcher)
+    expect(result.hooks.PreToolUse).toHaveLength(1);
+    expect(result.hooks.PreToolUse[0].matcher).toBe('Edit|Write');
+    expect(result.hooks.PreToolUse[0].hooks).toHaveLength(3);
+
+    // SessionStart: Should have 1 entry (both undefined/empty normalized to '')
+    expect(result.hooks.SessionStart).toHaveLength(1);
+    expect(result.hooks.SessionStart[0].matcher).toBeUndefined();
+    expect(result.hooks.SessionStart[0].hooks).toHaveLength(2);
+  });
 });

@@ -26,10 +26,10 @@
 
 **⚠️ CRITICAL**: No other tasks can begin until types are updated
 
-- [ ] T001 Update Hook interface in src/lib/types.ts to include id field and config wrapper object
-- [ ] T002 Create new Mcp interface in src/lib/types.ts with id, name, and config wrapper object
-- [ ] T003 Update Plugin interface in src/lib/types.ts to use Hook[] and Mcp[] (was string[] for mcps)
-- [ ] T004 Update type exports in src/lib/types.ts and verify compilation with npm run build
+- [X] T001 Update Hook interface in src/lib/types.ts to include id field and config wrapper object
+- [X] T002 Create new Mcp interface in src/lib/types.ts with id, name, and config wrapper object
+- [X] T003 Update Plugin interface in src/lib/types.ts to use Hook[] and Mcp[] (was string[] for mcps)
+- [X] T004 Update type exports in src/lib/types.ts and verify compilation with npm run build
 
 **Checkpoint**: Types compiled successfully - all phases can now proceed
 
@@ -43,29 +43,29 @@
 
 ### Implementation for User Story 1
 
-- [ ] T005 [P] [US1] Refactor discoverHooks function in src/commands/discover.ts to wrap config instead of flattening
-- [ ] T006 [P] [US1] Refactor discoverMcps function in src/commands/discover.ts to wrap config with complete server data
-- [ ] T007 [P] [US1] Add stable ID generation to discoverHooks in src/commands/discover.ts using format {pluginName}:{event}:{index}
-- [ ] T008 [P] [US1] Add stable ID generation to discoverMcps in src/commands/discover.ts using format {pluginName}:{mcpName}
-- [ ] T009 [US1] Create new src/commands/apply.ts file with loadActiveConfig function
-- [ ] T010 [US1] Implement mergeHooks function in src/commands/apply.ts with (event, matcher) grouping algorithm
-- [ ] T011 [US1] Implement mergeMcps function in src/commands/apply.ts with direct config copy
-- [ ] T012 [US1] Implement writeOutput functions in src/commands/apply.ts for hooks.json and .mcp.json
-- [ ] T013 [US1] Add CLI command registration in src/cli.ts for apply command with --dry-run, --config, --output flags
-- [ ] T014 [US1] Verify apply runs with `npm run build && ./dist/cli.js apply --help`
+- [X] T005 [P] [US1] Refactor discoverHooks function in src/commands/discover.ts to wrap config instead of flattening
+- [X] T006 [P] [US1] Refactor discoverMcps function in src/commands/discover.ts to wrap config with complete server data
+- [X] T007 [P] [US1] Add stable ID generation to discoverHooks in src/commands/discover.ts using format {pluginName}:{event}:{index}
+- [X] T008 [P] [US1] Add stable ID generation to discoverMcps in src/commands/discover.ts using format {pluginName}:{mcpName}
+- [X] T009 [US1] Create new src/commands/apply.ts file with loadActiveConfig function
+- [X] T010 [US1] Implement mergeHooks function in src/commands/apply.ts with (event, matcher) grouping algorithm
+- [X] T011 [US1] Implement mergeMcps function in src/commands/apply.ts with direct config copy
+- [X] T012 [US1] Implement writeOutput functions in src/commands/apply.ts for hooks.json and .mcp.json
+- [X] T013 [US1] Add CLI command registration in src/cli.ts for apply command with --dry-run, --config, --output flags
+- [X] T014 [US1] Verify apply runs with `npm run build && ./dist/cli.js apply --help`
 
 ### Tests for User Story 1
 
 **Note**: Write these tests FIRST, ensure they FAIL before T005-T014 implementation
 
-- [ ] T015 [P] [US1] Create tests/unit/config-fragments.test.ts to verify Hook wrapping with id and config fields
-- [ ] T016 [P] [US1] Create tests/unit/config-fragments.test.ts to verify Mcp wrapping with id, name, and config fields
-- [ ] T017 [P] [US1] Create tests/unit/matcher-grouping.test.ts to test hooks with same (event, matcher) group correctly (CRITICAL)
-- [ ] T018 [P] [US1] Create tests/unit/matcher-grouping.test.ts to test hooks with different matchers create separate entries
-- [ ] T019 [P] [US1] Create tests/unit/matcher-grouping.test.ts to test undefined matcher normalizes to empty string
-- [ ] T020 [US1] Create tests/integration/apply.test.ts for end-to-end discover → select → apply workflow
-- [ ] T021 [US1] Run `npm test` and fix broken tests/unit/discover.test.ts assertions for new Hook/Mcp format
-- [ ] T022 [US1] Run `npm test` and fix broken tests/integration/discovery.test.ts assertions for new registry format
+- [X] T015 [P] [US1] Create tests/unit/config-fragments.test.ts to verify Hook wrapping with id and config fields
+- [X] T016 [P] [US1] Create tests/unit/config-fragments.test.ts to verify Mcp wrapping with id, name, and config fields
+- [X] T017 [P] [US1] Create tests/unit/matcher-grouping.test.ts to test hooks with same (event, matcher) group correctly (CRITICAL)
+- [X] T018 [P] [US1] Create tests/unit/matcher-grouping.test.ts to test hooks with different matchers create separate entries
+- [X] T019 [P] [US1] Create tests/unit/matcher-grouping.test.ts to test undefined matcher normalizes to empty string
+- [X] T020 [US1] Create tests/integration/apply.test.ts for end-to-end discover → select → apply workflow
+- [X] T021 [US1] Run `npm test` and fix broken tests/unit/discover.test.ts assertions for new Hook/Mcp format
+- [X] T022 [US1] Run `npm test` and fix broken tests/integration/discovery.test.ts assertions for new registry format
 
 **Checkpoint**: User Story 1 complete - apply command works with zero file I/O, all tests passing
 
@@ -79,18 +79,18 @@
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Update hook tree node generation in src/select-blessed-v3.ts around line 292-307 to use hook.id instead of index
-- [ ] T024 [P] [US2] Update hook labels in src/select-blessed-v3.ts to show format: "{event}: {matcher || 'always'} ({command snippet})"
-- [ ] T025 [P] [US2] Update MCP tree node generation in src/select-blessed-v3.ts around line 310-324 to use mcp.id instead of name
-- [ ] T026 [P] [US2] Update MCP labels in src/select-blessed-v3.ts to show format: "{name}: {command}"
-- [ ] T027 [US2] Update selection filtering logic in src/select-blessed-v3.ts to use new stable IDs (if index-based logic exists)
-- [ ] T028 [US2] Test TUI by running `npm run build && ./dist/cli.js select` and verify individual hook/MCP display
+- [X] T023 [P] [US2] Update hook tree node generation in src/select-blessed-v3.ts around line 292-307 to use hook.id instead of index
+- [X] T024 [P] [US2] Update hook labels in src/select-blessed-v3.ts to show format: "{event}: {matcher || 'always'} ({command snippet})"
+- [X] T025 [P] [US2] Update MCP tree node generation in src/select-blessed-v3.ts around line 310-324 to use mcp.id instead of name
+- [X] T026 [P] [US2] Update MCP labels in src/select-blessed-v3.ts to show format: "{name}: {command}"
+- [X] T027 [US2] Update selection filtering logic in src/select-blessed-v3.ts to use new stable IDs (if index-based logic exists)
+- [X] T028 [US2] Test TUI by running `npm run build && ./dist/cli.js select` and verify individual hook/MCP display
 
 ### Tests for User Story 2
 
-- [ ] T029 [US2] Manual TUI test: Open curator select, verify hooks show event+matcher+command in labels
-- [ ] T030 [US2] Manual TUI test: Toggle individual hooks on/off, save selection, verify active-config.json contains only selected hooks
-- [ ] T031 [US2] Manual TUI test: Verify MCP labels show name+command, verify individual MCP selection works
+- [X] T029 [US2] Manual TUI test: Open curator select, verify hooks show event+matcher+command in labels
+- [X] T030 [US2] Manual TUI test: Toggle individual hooks on/off, save selection, verify active-config.json contains only selected hooks
+- [X] T031 [US2] Manual TUI test: Verify MCP labels show name+command, verify individual MCP selection works
 
 **Checkpoint**: User Story 2 complete - TUI shows granular hook/MCP selection with meaningful labels
 
@@ -106,12 +106,12 @@
 
 ### Validation for User Story 3
 
-- [ ] T032 [US3] Create test fixture in tests/fixtures/config-fragments/ with multiple hooks having same (event, matcher)
-- [ ] T033 [US3] Create test fixture in tests/fixtures/config-fragments/ with hooks having same event, different matchers
-- [ ] T034 [US3] Add matcher grouping test case in tests/unit/matcher-grouping.test.ts for empty string vs undefined matcher normalization
-- [ ] T035 [US3] Add matcher grouping test case in tests/unit/matcher-grouping.test.ts for hooks from different plugins with same (event, matcher)
-- [ ] T036 [US3] Run integration test with real security-guidance plugin: discover, select 2+ PreToolUse hooks, apply, verify grouping
-- [ ] T037 [US3] Verify merged hooks.json output format matches spec: {hooks: {Event: [{matcher, hooks: [commands]}]}}
+- [X] T032 [US3] Create test fixture in tests/fixtures/config-fragments/ with multiple hooks having same (event, matcher)
+- [X] T033 [US3] Create test fixture in tests/fixtures/config-fragments/ with hooks having same event, different matchers
+- [X] T034 [US3] Add matcher grouping test case in tests/unit/matcher-grouping.test.ts for empty string vs undefined matcher normalization
+- [X] T035 [US3] Add matcher grouping test case in tests/unit/matcher-grouping.test.ts for hooks from different plugins with same (event, matcher)
+- [X] T036 [US3] Run integration test with real security-guidance plugin: discover, select 2+ PreToolUse hooks, apply, verify grouping
+- [X] T037 [US3] Verify merged hooks.json output format matches spec: {hooks: {Event: [{matcher, hooks: [commands]}]}}
 
 **Checkpoint**: User Story 3 complete - matcher grouping correctness validated with multiple test cases
 
@@ -125,18 +125,18 @@
 
 ### Implementation for User Story 4
 
-- [ ] T038 [P] [US4] Verify discoverHooks in src/commands/discover.ts uses spread operator {...hookObj} to preserve all fields
-- [ ] T039 [P] [US4] Verify discoverMcps in src/commands/discover.ts uses spread operator {...config} to preserve all fields
-- [ ] T040 [P] [US4] Verify mergeHooks in src/commands/apply.ts uses {...hook.config} to preserve all fields in output
-- [ ] T041 [P] [US4] Verify mergeMcps in src/commands/apply.ts preserves complete config object
-- [ ] T042 [US4] Create test fixture with hook containing timeout field, verify preservation through pipeline
-- [ ] T043 [US4] Create test fixture with MCP containing env vars, verify preservation through pipeline
+- [X] T038 [P] [US4] Verify discoverHooks in src/commands/discover.ts uses spread operator {...hookObj} to preserve all fields
+- [X] T039 [P] [US4] Verify discoverMcps in src/commands/discover.ts uses spread operator {...config} to preserve all fields
+- [X] T040 [P] [US4] Verify mergeHooks in src/commands/apply.ts uses {...hook.config} to preserve all fields in output
+- [X] T041 [P] [US4] Verify mergeMcps in src/commands/apply.ts preserves complete config object
+- [X] T042 [US4] Create test fixture with hook containing timeout field, verify preservation through pipeline
+- [X] T043 [US4] Create test fixture with MCP containing env vars, verify preservation through pipeline
 
 ### Tests for User Story 4
 
-- [ ] T044 [P] [US4] Add test in tests/unit/config-fragments.test.ts for hook with extra fields (timeout, etc.) preserved
-- [ ] T045 [P] [US4] Add test in tests/unit/config-fragments.test.ts for MCP with env vars preserved
-- [ ] T046 [US4] Add integration test in tests/integration/apply.test.ts verifying field preservation end-to-end
+- [X] T044 [P] [US4] Add test in tests/unit/config-fragments.test.ts for hook with extra fields (timeout, etc.) preserved
+- [X] T045 [P] [US4] Add test in tests/unit/config-fragments.test.ts for MCP with env vars preserved
+- [X] T046 [US4] Add integration test in tests/integration/apply.test.ts verifying field preservation end-to-end
 
 **Checkpoint**: User Story 4 complete - all configuration fields preserved, forward compatibility ensured
 
@@ -146,15 +146,15 @@
 
 **Purpose**: Documentation, performance validation, and final verification
 
-- [ ] T047 [P] Update README.md with curator apply command documentation
-- [ ] T048 [P] Add migration guide to README.md explaining users must re-run discovery
-- [ ] T049 [P] Update troubleshooting section in README.md with common issues (test failures, type errors, matcher grouping bugs)
-- [ ] T050 Verify apply performance: run `time curator apply` and confirm <10ms for 5 plugins
-- [ ] T051 Verify zero file I/O: run `strace -e openat curator apply 2>&1 | grep "hooks\|mcp"` and confirm no source file reads
-- [ ] T052 Run full test suite: `npm test` and verify all tests passing (existing + new)
-- [ ] T053 Run manual end-to-end test with real security-guidance plugin
-- [ ] T054 Verify backward compatibility: ensure registry.json version stays 1.0
-- [ ] T055 [P] Run quickstart.md validation: follow all steps and verify workflow works
+- [X] T047 [P] Update README.md with curator apply command documentation
+- [X] T048 [P] Add migration guide to README.md explaining users must re-run discovery
+- [X] T049 [P] Update troubleshooting section in README.md with common issues (test failures, type errors, matcher grouping bugs)
+- [X] T050 Verify apply performance: run `time curator apply` and confirm <10ms for 5 plugins
+- [X] T051 Verify zero file I/O: run `strace -e openat curator apply 2>&1 | grep "hooks\|mcp"` and confirm no source file reads
+- [X] T052 Run full test suite: `npm test` and verify all tests passing (existing + new)
+- [X] T053 Run manual end-to-end test with real security-guidance plugin
+- [X] T054 Verify backward compatibility: ensure registry.json version stays 1.0
+- [X] T055 [P] Run quickstart.md validation: follow all steps and verify workflow works
 
 **Final Checkpoint**: All user stories complete, documentation updated, performance verified
 
