@@ -81,7 +81,7 @@ export async function applyConfig(options: ApplyOptions = {}): Promise<void> {
         await copyComponent(sourcePath, destPath, options.verbose);
       }
 
-      // Skills: skills/{plugin-name}/{dir}
+      // Skills: skills/{plugin-name}/{skill-name}/ (NAMESPACED to avoid collisions)
       for (const skill of plugin.skills || []) {
         const sourcePath = join(plugin.source!, skill);
         const skillName = basename(skill);
@@ -132,6 +132,22 @@ export async function applyConfig(options: ApplyOptions = {}): Promise<void> {
     // Don't add hooks - auto-discovered from hooks/hooks.json
     // Don't add commands - auto-discovered from commands/
     // Don't add agents - auto-discovered from agents/
+
+    // MUST add skills explicitly because they're namespaced: skills/{plugin-name}/{skill-name}/
+    // Collect all skills paths from all plugins
+    const allSkillsPaths: string[] = [];
+    for (const plugin of config.plugins) {
+      for (const skill of plugin.skills || []) {
+        const skillName = basename(skill);
+        // Relative path from plugin root, with ./ prefix as per Claude Code schema
+        allSkillsPaths.push(`./skills/${plugin.name}/${skillName}`);
+      }
+    }
+
+    // Add skills array if any skills exist
+    if (allSkillsPaths.length > 0) {
+      manifest.skills = allSkillsPaths;
+    }
 
     await writeFile(
       join(outputDir, '.claude-plugin/plugin.json'),
