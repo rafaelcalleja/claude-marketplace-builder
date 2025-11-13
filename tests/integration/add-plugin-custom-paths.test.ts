@@ -367,10 +367,10 @@ describe('add-plugin with plugin.json Custom Paths - Complete Pipeline', () => {
       // Should have hooks from custom location
       expect(plugin.hooks).toHaveLength(1);
       expect(plugin.hooks?.[0].event).toBe('SessionStart');
-      expect(plugin.hooks?.[0].command).toBe('/custom-hook');
+      expect(plugin.hooks?.[0].config.command).toBe('/custom-hook');
 
       // Should not have hooks from default location
-      const hookCommands = plugin.hooks?.map(h => h.command);
+      const hookCommands = plugin.hooks?.map(h => h.config.command);
       expect(hookCommands).not.toContain('/ignored-hook');
     });
   });
@@ -426,9 +426,10 @@ describe('add-plugin with plugin.json Custom Paths - Complete Pipeline', () => {
       const plugin = registry.plugins[0];
 
       expect(plugin.mcps).toHaveLength(2);
-      expect(plugin.mcps).toContain('custom-server-1');
-      expect(plugin.mcps).toContain('custom-server-2');
-      expect(plugin.mcps).not.toContain('default-server');
+      const mcpNames = plugin.mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('custom-server-1');
+      expect(mcpNames).toContain('custom-server-2');
+      expect(mcpNames).not.toContain('default-server');
     });
   });
 
@@ -503,8 +504,9 @@ describe('add-plugin with plugin.json Custom Paths - Complete Pipeline', () => {
       expect(plugin.commands).toContain('src/commands/cmd.md');
       expect(plugin.agents).toContain('src/agents/agent.md');
       expect(plugin.skills).toContain('src/skills/s1');
-      expect(plugin.hooks?.[0].command).toBe('/start');
-      expect(plugin.mcps).toContain('server1');
+      expect(plugin.hooks?.[0].config.command).toBe('/start');
+      const mcpNames = plugin.mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('server1');
 
       // Verify all paths normalized
       plugin.commands?.forEach(cmd => expect(cmd).not.toMatch(/^\.\//));

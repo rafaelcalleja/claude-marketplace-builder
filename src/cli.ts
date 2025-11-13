@@ -15,6 +15,7 @@ import { discoverPlugins } from './commands/discover';
 import { addPlugin } from './commands/add-plugin';
 import { addMarketplace } from './commands/add-marketplace';
 import { selectComponents } from './commands/select';
+import { applyConfig } from './commands/apply';
 import { CuratorError, GitError, DiscoveryError, RegistryError } from './lib/errors';
 
 // Load package.json for version info
@@ -186,6 +187,32 @@ function registerSelectCommand(program: Command): void {
 }
 
 /**
+ * Register the apply command
+ */
+function registerApplyCommand(program: Command): void {
+  program
+    .command('apply')
+    .description('Apply selected configuration to Claude Code')
+    .option('-c, --config <path>', 'Path to active-config.json', './active-config.json')
+    .option('-o, --output <dir>', 'Output directory', process.env.HOME ? `${process.env.HOME}/.claude/plugins/marketplaces/curated` : './output')
+    .option('--dry-run', 'Show actions without executing')
+    .option('--verbose', 'Show detailed output')
+    .action(async (options: { config?: string; output?: string; dryRun?: boolean; verbose?: boolean }) => {
+      try {
+        await applyConfig({
+          configPath: options.config,
+          outputDir: options.output,
+          dryRun: options.dryRun || false,
+          verbose: options.verbose || false
+        });
+        process.exit(0);
+      } catch (error) {
+        handleError(error);
+      }
+    });
+}
+
+/**
  * Global error handler
  */
 function handleError(error: unknown): void {
@@ -233,6 +260,7 @@ async function main(): Promise<void> {
   registerAddPluginCommand(program);
   registerAddMarketplaceCommand(program);
   registerSelectCommand(program);
+  registerApplyCommand(program);
 
   // Add usage examples
   program.addHelpText('after', `
@@ -253,6 +281,10 @@ Examples:
 
   $ curator select                      Launch interactive component selector
   $ curator select --output config.json Specify output file path
+
+  $ curator apply                       Apply selected configuration
+  $ curator apply --dry-run             Preview actions without executing
+  $ curator apply --verbose             Show detailed output
 
 For more information, visit: https://github.com/your-org/curator
 `);

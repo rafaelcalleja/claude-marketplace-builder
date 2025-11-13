@@ -148,7 +148,11 @@ describe('Performance Integration Tests', () => {
         agents: Array.from({ length: 15 }, (_, j) => `agents/agent${j}.md`),
         skills: Array.from({ length: 5 }, (_, j) => `skills/skill${j}`),
         hooks: [],
-        mcps: Array.from({ length: 3 }, (_, j) => `mcp-${j}`)
+        mcps: Array.from({ length: 3 }, (_, j) => ({
+          id: `large-plugin-${i}:mcp-${j}`,
+          name: `mcp-${j}`,
+          config: { command: 'npx', args: [] }
+        }))
       });
     }
 

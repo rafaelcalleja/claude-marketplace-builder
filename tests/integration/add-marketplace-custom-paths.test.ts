@@ -320,8 +320,9 @@ describe('add-marketplace with plugin.json Custom Paths - Complete Pipeline', ()
       expect(p.commands).toContain('src/cmd/c.md');
       expect(p.agents).toContain('src/agt/a.md');
       expect(p.skills).toContain('src/skl/s1');
-      expect(p.hooks?.[0].command).toBe('/hook');
-      expect(p.mcps).toContain('server');
+      expect(p.hooks?.[0].config.command).toBe('/hook');
+      const mcpNames = p.mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('server');
 
       // All paths normalized
       [...(p.commands || []), ...(p.agents || []), ...(p.skills || [])].forEach(path => {

@@ -126,8 +126,9 @@ Reviews code for quality and best practices.
     expect(plugin.hooks?.[0].event).toBe('UserPromptSubmit');
 
     expect(plugin.mcps).toHaveLength(2);
-    expect(plugin.mcps).toContain('code-analyzer');
-    expect(plugin.mcps).toContain('linter');
+    const mcpNames = plugin.mcps?.map(m => m.name) || [];
+    expect(mcpNames).toContain('code-analyzer');
+    expect(mcpNames).toContain('linter');
   });
 
   it('should discover multiple plugins simultaneously', async () => {
@@ -324,9 +325,9 @@ Reviews code for quality and best practices.
       // Should have 3 flattened hooks (1 SessionStart + 2 UserPromptSubmit)
       expect(hooks).toHaveLength(3);
 
-      // Each hook should have event and command properties
+      // Each hook should have event and config.command properties
       expect(hooks[0]).toHaveProperty('event');
-      expect(hooks[0]).toHaveProperty('command');
+      expect(hooks[0]).toHaveProperty('config.command');
 
       // Verify event names are extracted from object keys
       const events = hooks.map(h => h.event).sort();
@@ -372,7 +373,7 @@ Reviews code for quality and best practices.
 
       // Should only include the 2 command-type hooks
       expect(hooks).toHaveLength(2);
-      expect(hooks.every(h => h.command)).toBe(true);
+      expect(hooks.every(h => h.config.command)).toBe(true);
     });
 
     it('should handle hooks from settings.json fallback', async () => {
@@ -405,7 +406,7 @@ Reviews code for quality and best practices.
       const hooks = results[0].plugin.hooks || [];
       expect(hooks).toHaveLength(1);
       expect(hooks[0].event).toBe('SessionStart');
-      expect(hooks[0].command).toBe('/from-settings.sh');
+      expect(hooks[0].config.command).toBe('/from-settings.sh');
     });
   });
 
@@ -447,9 +448,10 @@ Reviews code for quality and best practices.
 
       // Should extract server names from mcpServers object keys
       expect(mcps).toHaveLength(3);
-      expect(mcps).toContain('filesystem');
-      expect(mcps).toContain('git');
-      expect(mcps).toContain('github');
+      const mcpNames = mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('filesystem');
+      expect(mcpNames).toContain('git');
+      expect(mcpNames).toContain('github');
     });
 
     it('should support custom MCP path from plugin.json', async () => {
@@ -493,8 +495,9 @@ Reviews code for quality and best practices.
       const mcps = results[0].plugin.mcps || [];
 
       expect(mcps).toHaveLength(2);
-      expect(mcps).toContain('custom-server-1');
-      expect(mcps).toContain('custom-server-2');
+      const mcpNames = mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('custom-server-1');
+      expect(mcpNames).toContain('custom-server-2');
     });
 
     it('should return empty array when .mcp.json is missing', async () => {

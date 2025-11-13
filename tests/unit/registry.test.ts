@@ -184,8 +184,8 @@ describe('Registry Operations', () => {
           commands: ['commands/cmd1.md', 'commands/cmd2.md'],
           agents: ['agents/agent1.md'],
           skills: ['skills/skill1'],
-          hooks: [{ event: 'SessionStart', command: 'echo test' }],
-          mcps: ['mcp1'],
+          hooks: [{ id: 'plugin-a:SessionStart:0', event: 'SessionStart', config: { type: 'command', command: 'echo test', matcher: '' } }],
+          mcps: [{ id: 'plugin-a:mcp1', name: 'mcp1', config: { command: 'npx', args: [] } }],
         },
         {
           name: 'plugin-b',

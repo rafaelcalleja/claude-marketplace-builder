@@ -15,7 +15,7 @@ import { join, basename } from 'path';
 import glob from 'fast-glob';
 import chalk from 'chalk';
 import { DiscoveryError } from '../lib/errors';
-import type { Plugin, Hook, PluginJson } from '../lib/types';
+import type { Plugin, Hook, Mcp, PluginJson } from '../lib/types';
 
 /**
  * Discovery options
@@ -193,8 +193,8 @@ async function discoverPlugin(
   const commands = await discoverCommands(pluginPath, pluginJson, verbose);
   const agents = await discoverAgents(pluginPath, pluginJson, verbose);
   const skills = await discoverSkills(pluginPath, pluginJson, verbose);
-  const hooks = await discoverHooks(pluginPath, pluginJson, verbose);
-  const mcps = await discoverMcps(pluginPath, pluginJson, verbose);
+  const hooks = await discoverHooks(pluginPath, pluginName, pluginJson, verbose);
+  const mcps = await discoverMcps(pluginPath, pluginName, pluginJson, verbose);
 
   const plugin: Plugin = {
     name: pluginName,
@@ -355,10 +355,11 @@ async function discoverSkills(
 
 /**
  * Discover hooks from hooks/hooks.json or settings.json
- * Implements correct flattening algorithm from Python implementation
+ * Config fragments pattern - wraps complete configuration inline
  */
 async function discoverHooks(
   pluginPath: string,
+  pluginName: string,
   pluginJson: PluginJson | null,
   verbose: boolean
 ): Promise<Hook[]> {
@@ -399,8 +400,9 @@ async function discoverHooks(
     const content = await readFile(hooksFile, 'utf-8');
     const hooksData = JSON.parse(content);
 
-    // Flatten: event -> command pairs (Problem 1 - Python algorithm)
+    // Wrap config instead of flattening
     const result: Hook[] = [];
+    let index = 0;
 
     // Access hooks object: { "EventName": [...matchers], ... }
     const hooksObj = hooksData.hooks;
@@ -433,10 +435,18 @@ async function discoverHooks(
 
           // Filter: only include type="command" hooks
           if (hookObj.type === 'command' && hookObj.command) {
+            // NEW: Wrap instead of flatten
             result.push({
+              id: `${pluginName}:${event}:${index}`,
               event: event,
-              command: hookObj.command
+              config: {
+                type: hookObj.type,
+                matcher: matcherObj.matcher,
+                command: hookObj.command,
+                ...hookObj  // Forward compatibility
+              }
             });
+            index++;
           }
         }
       }
@@ -458,13 +468,14 @@ async function discoverHooks(
 
 /**
  * Discover MCP servers from .mcp.json
- * Implements correct file search per Python implementation
+ * Config fragments pattern - wraps complete configuration inline
  */
 async function discoverMcps(
   pluginPath: string,
+  pluginName: string,
   pluginJson: PluginJson | null,
   verbose: boolean
-): Promise<string[]> {
+): Promise<Mcp[]> {
   try {
     // File search order (Problem 3):
     // 1. Custom path from plugin.json
@@ -492,19 +503,25 @@ async function discoverMcps(
     }
 
     const content = await readFile(mcpFile, 'utf-8');
-    const config = JSON.parse(content);
+    const data = JSON.parse(content);
 
-    // Extract MCP server names from config
-    let mcpNames: string[] = [];
-    if (config.mcpServers && typeof config.mcpServers === 'object') {
-      mcpNames = Object.keys(config.mcpServers);
+    // Wrap complete config instead of just extracting names
+    const result: Mcp[] = [];
+    if (data.mcpServers && typeof data.mcpServers === 'object') {
+      for (const [name, config] of Object.entries(data.mcpServers)) {
+        result.push({
+          id: `${pluginName}:${name}`,
+          name: name,
+          config: config as any
+        });
+      }
     }
 
-    if (verbose && mcpNames.length > 0) {
-      console.log(chalk.green(`  ✓ Found ${mcpNames.length} MCP server(s)`));
+    if (verbose && result.length > 0) {
+      console.log(chalk.green(`  ✓ Found ${result.length} MCP server(s)`));
     }
 
-    return mcpNames;
+    return result;
   } catch (error: unknown) {
     // Invalid JSON or missing file - not critical
     if (verbose && error instanceof Error && error.message.includes('JSON')) {

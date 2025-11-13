@@ -438,8 +438,8 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       const hooks = results[0].plugin.hooks || [];
 
       expect(hooks).toHaveLength(1);
-      expect(hooks[0].command).toBe('/custom-hook');
-      expect(hooks[0].command).not.toBe('/ignored-hook');
+      expect(hooks[0].config.command).toBe('/custom-hook');
+      expect(hooks[0].config.command).not.toBe('/ignored-hook');
     });
 
     it('should fallback to hooks/hooks.json when no custom path', async () => {
@@ -478,7 +478,7 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       const hooks = results[0].plugin.hooks || [];
 
       expect(hooks).toHaveLength(1);
-      expect(hooks[0].command).toBe('/default-hook');
+      expect(hooks[0].config.command).toBe('/default-hook');
     });
 
     it('should fallback to settings.json when hooks/hooks.json missing', async () => {
@@ -516,7 +516,7 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       const hooks = results[0].plugin.hooks || [];
 
       expect(hooks).toHaveLength(1);
-      expect(hooks[0].command).toBe('/settings-hook');
+      expect(hooks[0].config.command).toBe('/settings-hook');
     });
   });
 
@@ -554,8 +554,9 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       const mcps = results[0].plugin.mcps || [];
 
       expect(mcps).toHaveLength(2);
-      expect(mcps).toContain('custom-server-1');
-      expect(mcps).toContain('custom-server-2');
+      const mcpNames = mcps.map(m => m.name);
+      expect(mcpNames).toContain('custom-server-1');
+      expect(mcpNames).toContain('custom-server-2');
     });
 
     it('should use .mcp.json when no custom path', async () => {
@@ -589,8 +590,9 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       const mcps = results[0].plugin.mcps || [];
 
       expect(mcps).toHaveLength(2);
-      expect(mcps).toContain('filesystem');
-      expect(mcps).toContain('git');
+      const mcpNames = mcps.map(m => m.name);
+      expect(mcpNames).toContain('filesystem');
+      expect(mcpNames).toContain('git');
     });
   });
 
@@ -696,8 +698,9 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       expect(plugin.commands).toContain('src/commands/cmd.md');
       expect(plugin.agents).toContain('src/agents/agent.md');
       expect(plugin.skills).toContain('src/skills/s1');
-      expect(plugin.hooks?.[0].command).toBe('/start');
-      expect(plugin.mcps).toContain('server1');
+      expect(plugin.hooks?.[0].config.command).toBe('/start');
+      const mcpNames = plugin.mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('server1');
     });
 
     it('should handle completely default plugin (no plugin.json)', async () => {
@@ -748,8 +751,9 @@ describe('plugin.json Schema Variations - Comprehensive Test Suite', () => {
       expect(plugin.commands).toContain('commands/cmd.md');
       expect(plugin.agents).toContain('agents/agent.md');
       expect(plugin.skills).toContain('skills/skill1');
-      expect(plugin.hooks?.[0].command).toBe('/start');
-      expect(plugin.mcps).toContain('server1');
+      expect(plugin.hooks?.[0].config.command).toBe('/start');
+      const mcpNames = plugin.mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('server1');
     });
   });
 

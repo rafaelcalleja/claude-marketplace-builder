@@ -139,7 +139,7 @@ describe('End-to-End Integration with Custom Paths', () => {
 
       // Verify hooks from custom path
       expect(plugin.hooks).toHaveLength(2);
-      const hookCommands = plugin.hooks?.map(h => h.command);
+      const hookCommands = plugin.hooks?.map(h => h.config.command);
       expect(hookCommands).toContain('/my-plugin:setup');
       expect(hookCommands).toContain('/my-plugin:analyze');
 

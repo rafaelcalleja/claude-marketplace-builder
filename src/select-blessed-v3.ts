@@ -52,11 +52,11 @@ function filterRegistry(registry: Registry, selectedIds: Set<string>): Registry 
       skills: plugin.skills?.filter(skill =>
         selectedIds.has(`${plugin.name}:skill:${skill}`)
       ) || [],
-      hooks: plugin.hooks?.filter((hook, idx) =>
-        selectedIds.has(`${plugin.name}:hook:${hook.event}:${idx}`)
+      hooks: plugin.hooks?.filter((hook) =>
+        selectedIds.has(hook.id)
       ) || [],
       mcps: plugin.mcps?.filter(mcp =>
-        selectedIds.has(`${plugin.name}:mcp:${mcp}`)
+        selectedIds.has(mcp.id)
       ) || []
     };
 
@@ -290,11 +290,13 @@ export function main(): Promise<void> {
 
     // Hooks section
     if (plugin.hooks?.length) {
-      const hookChildren: TreeNode[] = plugin.hooks.map((hook, idx) => {
-        const label = hook.command ? `${hook.event}:${hook.command}` : hook.event;
+      const hookChildren: TreeNode[] = plugin.hooks.map((hook) => {
+        const matcherLabel = hook.config.matcher || 'always';
+        const commandSnippet = hook.config.command.substring(0, 40);
+        const label = `${hook.event}: ${matcherLabel} (${commandSnippet}...)`;
         return {
           name: label,
-          id: `${plugin.name}:hook:${hook.event}:${idx}`,
+          id: hook.id,
         };
       });
 
@@ -308,10 +310,11 @@ export function main(): Promise<void> {
 
     // MCPs section
     if (plugin.mcps?.length) {
-      const mcpChildren: TreeNode[] = plugin.mcps.map(mcp => {
+      const mcpChildren: TreeNode[] = plugin.mcps.map((mcp) => {
+        const label = `${mcp.name}: ${mcp.config.command}`;
         return {
-          name: mcp,
-          id: `${plugin.name}:mcp:${mcp}`,
+          name: label,
+          id: mcp.id,
         };
       });
 

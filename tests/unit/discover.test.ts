@@ -106,9 +106,13 @@ describe('Discovery Command', () => {
 
       expect(results).toHaveLength(1);
       expect(results[0].plugin.hooks).toHaveLength(1);
-      expect(results[0].plugin.hooks?.[0]).toEqual({
+      expect(results[0].plugin.hooks?.[0]).toMatchObject({
+        id: expect.stringMatching(/^test-plugin:UserPromptSubmit:\d+$/),
         event: 'UserPromptSubmit',
-        command: '/test'
+        config: {
+          type: 'command',
+          command: '/test'
+        }
       });
     });
 
@@ -132,8 +136,9 @@ describe('Discovery Command', () => {
 
       expect(results).toHaveLength(1);
       expect(results[0].plugin.mcps).toHaveLength(2);
-      expect(results[0].plugin.mcps).toContain('tavily-remote');
-      expect(results[0].plugin.mcps).toContain('grep-mcp');
+      const mcpNames = results[0].plugin.mcps?.map(m => m.name) || [];
+      expect(mcpNames).toContain('tavily-remote');
+      expect(mcpNames).toContain('grep-mcp');
     });
 
     it('should discover multiple component types', async () => {
