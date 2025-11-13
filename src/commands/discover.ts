@@ -213,6 +213,13 @@ async function discoverPlugin(
  * Discover command files with custom path support
  * Implements array and string handling per Python implementation (Problem 5)
  */
+/**
+ * Normalize path: Remove leading './' for consistency
+ */
+function normalizePath(path: string): string {
+  return path.replace(/^\.\//, '');
+}
+
 async function discoverCommands(
   pluginPath: string,
   pluginJson: PluginJson | null,
@@ -223,10 +230,11 @@ async function discoverCommands(
 
     // Handle array of specific files (Problem 5)
     if (Array.isArray(commandsPath)) {
-      if (verbose && commandsPath.length > 0) {
-        console.log(chalk.green(`  ✓ Found ${commandsPath.length} command(s) (from plugin.json)`));
+      const normalized = commandsPath.map(normalizePath);
+      if (verbose && normalized.length > 0) {
+        console.log(chalk.green(`  ✓ Found ${normalized.length} command(s) (from plugin.json)`));
       }
-      return commandsPath;
+      return normalized;
     }
 
     // Handle custom directory path (Problem 5)
@@ -240,11 +248,13 @@ async function discoverCommands(
       onlyFiles: true
     });
 
-    if (verbose && files.length > 0) {
-      console.log(chalk.green(`  ✓ Found ${files.length} command(s)`));
+    const normalized = files.map(normalizePath);
+
+    if (verbose && normalized.length > 0) {
+      console.log(chalk.green(`  ✓ Found ${normalized.length} command(s)`));
     }
 
-    return files;
+    return normalized;
   } catch {
     return [];
   }
@@ -264,10 +274,11 @@ async function discoverAgents(
 
     // Handle array of specific files (Problem 5)
     if (Array.isArray(agentsPath)) {
-      if (verbose && agentsPath.length > 0) {
-        console.log(chalk.green(`  ✓ Found ${agentsPath.length} agent(s) (from plugin.json)`));
+      const normalized = agentsPath.map(normalizePath);
+      if (verbose && normalized.length > 0) {
+        console.log(chalk.green(`  ✓ Found ${normalized.length} agent(s) (from plugin.json)`));
       }
-      return agentsPath;
+      return normalized;
     }
 
     // Handle custom directory path (Problem 5)
@@ -281,11 +292,13 @@ async function discoverAgents(
       onlyFiles: true
     });
 
-    if (verbose && files.length > 0) {
-      console.log(chalk.green(`  ✓ Found ${files.length} agent(s)`));
+    const normalized = files.map(normalizePath);
+
+    if (verbose && normalized.length > 0) {
+      console.log(chalk.green(`  ✓ Found ${normalized.length} agent(s)`));
     }
 
-    return files;
+    return normalized;
   } catch {
     return [];
   }
@@ -303,10 +316,11 @@ async function discoverSkills(
   try {
     // If explicitly defined in plugin.json, use that list
     if (pluginJson?.skills) {
-      if (verbose && pluginJson.skills.length > 0) {
-        console.log(chalk.green(`  ✓ Found ${pluginJson.skills.length} skill(s) (from plugin.json)`));
+      const normalized = pluginJson.skills.map(normalizePath);
+      if (verbose && normalized.length > 0) {
+        console.log(chalk.green(`  ✓ Found ${normalized.length} skill(s) (from plugin.json)`));
       }
-      return pluginJson.skills;
+      return normalized;
     }
 
     // Default: scan skills/ directory for SKILL.md files
@@ -326,7 +340,7 @@ async function discoverSkills(
     // Extract parent directory from SKILL.md path
     const skills = skillFiles.map(skillPath => {
       // Remove /SKILL.md suffix to get directory
-      return skillPath.replace(/\/SKILL\.md$/, '');
+      return normalizePath(skillPath.replace(/\/SKILL\.md$/, ''));
     });
 
     if (verbose && skills.length > 0) {

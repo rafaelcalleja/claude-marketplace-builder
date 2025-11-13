@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "plugins": [
+    {
+      "name": "superclaude",
+      "source": "/home/user/.claude/plugins/superclaude",
+      "commands": [
+        "commands/analyze.md",
+        "commands/build.md",
+        "commands/test.md",
+        "commands/deploy.md"
+      ],
+      "agents": [
+        "agents/refactoring-expert.md",
+        "agents/security-engineer.md"
+      ],
+      "skills": [
+        "skills/sequential-thinking",
+        "skills/code-review"
+      ],
+      "hooks": [
+        {
+          "event": "UserPromptSubmit",
+          "command": "/superclaude:help"
+        }
+      ],
+      "mcps": [
+        "tavily-remote",
+        "grep-mcp"
+      ]
+    },
+    {
+      "name": "claudekit-skills",
+      "source": "/home/user/.claude/plugins/claudekit-skills",
+      "commands": [
+        "commands/git-commit.md",
+        "commands/git-push.md"
+      ],
+      "agents": [
+        "agents/deep-research-agent.md"
+      ],
+      "skills": [
+        "skills/ai-multimodal",
+        "skills/databases",
+        "skills/devops"
+      ],
+      "hooks": [],
+      "mcps": []
+    },
+    {
+      "name": "speckit",
+      "source": "/home/user/.claude/plugins/speckit",
+      "commands": [
+        "commands/specify.md",
+        "commands/plan.md",
+        "commands/tasks.md",
+        "commands/implement.md"
+      ],
+      "agents": [],
+      "skills": [],
+      "hooks": [
+        {
+          "event": "PreResponse",
+          "command": "/speckit:validate"
+        }
+      ],
+      "mcps": [
+        "sequential-thinking"
+      ]
+    }
+  ]
+}

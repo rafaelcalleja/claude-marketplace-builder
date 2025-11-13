@@ -1,233 +1,104 @@
-# Implementation Plan: Migrate to Node.js/TypeScript Architecture
+# Implementation Plan: [FEATURE]
 
-**Branch**: `001-active-config-generation` | **Date**: 2025-11-12 | **Spec**: [spec.md](./spec.md)
-**Input**: Feature specification from `/specs/001-active-config-generation/spec.md`
+**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This plan covers migrating the entire Plugin Curator from Python+Node.js to a unified Node.js/TypeScript architecture.
+**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
 
 ## Summary
 
-The current Plugin Curator has a split architecture: Python (curator.py) for CLI operations and Node.js (blessed) for the TUI selector. This creates complexity with two runtimes, two package managers, and duplicated logic. The migration will consolidate all functionality into a single Node.js/TypeScript codebase, leveraging TypeScript's type safety, blessed's mature TUI capabilities, and simpler distribution via npm. The end result will be a unified `curator` CLI tool that handles discovery, plugin management, selection, and activation all in one runtime.
+[Extract from feature spec: primary requirement + technical approach from research]
 
 ## Technical Context
 
-**Language/Version**: Node.js 18+ / TypeScript 5.0+
-**Primary Dependencies**:
-- blessed (TUI interface) - already in use
-- fs-extra (enhanced filesystem operations)
-- simple-git (git operations)
-- chalk (terminal colors/formatting)
-- commander or yargs (CLI framework)
+<!--
+  ACTION REQUIRED: Replace the content in this section with the technical details
+  for the project. The structure here is presented in advisory capacity to guide
+  the iteration process.
+-->
 
-**Storage**: File-based (registry.json, active-config.json) - no database
-**Testing**:
-- jest (unit tests)
-- tsx (TypeScript execution for integration tests)
-- existing blessed simulation tests
-
-**Target Platform**: Cross-platform CLI (Linux, macOS, Windows via Node.js)
-**Project Type**: Single CLI application
-**Performance Goals**:
-- Plugin discovery: < 1 second per plugin
-- TUI rendering: < 100ms for 1000 items
-- Registry operations: < 100ms
-
-**Constraints**:
-- Must maintain compatibility with existing registry.json format
-- No breaking changes to user workflows
-- Single binary distribution via npm
-
-**Scale/Scope**:
-- Support 10+ plugins with 100+ total components
-- Handle multiple project configurations
-- Offline-first after initial git clones
+**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
+**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: [single/web/mobile - determines source structure]  
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-### I. Simplicity First ✅ PASS
-**Rationale**: Migration actually *reduces* complexity by eliminating dual runtime overhead. Single codebase in TypeScript is simpler than maintaining Python + Node.js. Code organization will remain under 500 lines per module.
-
-### II. Test-Driven Development ✅ PASS
-**Rationale**: All existing tests will be migrated:
-- Integration test for discovery/add-plugin workflows
-- Blessed simulation tests already in TypeScript
-- New tests for ported Python functionality
-
-### III. User Experience Consistency ✅ PASS
-**Rationale**: Migration is transparent to users. All CLI commands (`discover`, `add-plugin`, `select`) maintain identical interfaces. Error messages and feedback patterns remain consistent.
-
-### IV. Graceful Error Handling ✅ PASS
-**Rationale**: TypeScript enables better error typing. Will maintain all existing try-catch patterns and improve with typed error classes.
-
-### V. Performance Efficiency ✅ PASS
-**Rationale**: Node.js filesystem operations are as fast as Python's. Git operations use optimized simple-git library. TUI already meets performance targets with blessed.
-
-**GATE RESULT**: ✅ ALL CHECKS PASS - No violations, proceed to Phase 0
+[Gates determined based on constitution file]
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```text
-specs/001-active-config-generation/
-├── plan.md              # This file
-├── research.md          # Phase 0: Migration strategy & best practices
-├── data-model.md        # Phase 1: Registry/Config TypeScript interfaces
-├── quickstart.md        # Phase 1: Developer onboarding
-├── contracts/           # Phase 1: Internal API contracts
-│   ├── cli-commands.ts  # CLI command signatures
-│   ├── registry-ops.ts  # Registry operations interface
-│   └── tui-api.ts       # TUI component interface
-└── tasks.md             # Phase 2: Implementation tasks (created by /speckit.tasks)
+specs/[###-feature]/
+├── plan.md              # This file (/speckit.plan command output)
+├── research.md          # Phase 0 output (/speckit.plan command)
+├── data-model.md        # Phase 1 output (/speckit.plan command)
+├── quickstart.md        # Phase 1 output (/speckit.plan command)
+├── contracts/           # Phase 1 output (/speckit.plan command)
+└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
 
 ### Source Code (repository root)
+<!--
+  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
+  for this feature. Delete unused options and expand the chosen structure with
+  real paths (e.g., apps/admin, packages/something). The delivered plan must
+  not include Option labels.
+-->
 
 ```text
+# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── commands/
-│   ├── discover.ts      # Port from curator.py discover
-│   ├── add-plugin.ts    # Port from curator.py add-plugin
-│   ├── select.ts        # Wrapper for blessed TUI (already exists)
-│   └── apply.ts         # NEW: Apply active-config to system
-│
-├── lib/
-│   ├── registry.ts      # Port registry operations from Python
-│   ├── filesystem.ts    # File operations utilities
-│   ├── git-ops.ts       # Git clone/operations
-│   └── types.ts         # Shared TypeScript interfaces (already exists)
-│
-├── tui/
-│   └── blessed-selector.ts  # Existing blessed TUI (keep)
-│
-└── cli.ts               # Main CLI entry point
+├── models/
+├── services/
+├── cli/
+└── lib/
 
 tests/
+├── contract/
 ├── integration/
-│   ├── test-blessed-simulation.ts  # Already exists
-│   ├── test-discovery.ts           # Port from test-integration.sh
-│   └── test-end-to-end.ts          # Full workflow test
-│
 └── unit/
-    ├── registry.test.ts
-    ├── filesystem.test.ts
-    └── git-ops.test.ts
 
-bin/
-└── curator              # npm binary executable
+# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+backend/
+├── src/
+│   ├── models/
+│   ├── services/
+│   └── api/
+└── tests/
+
+frontend/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   └── services/
+└── tests/
+
+# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+api/
+└── [same as backend above]
+
+ios/ or android/
+└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-**Structure Decision**: Single project structure chosen because this is a CLI tool, not a web app or multi-platform system. All code lives under `src/` with clear separation between commands (user-facing), lib (internal logic), and tui (interface). Tests mirror the source structure for easy navigation.
+**Structure Decision**: [Document the selected structure and reference the real
+directories captured above]
 
 ## Complexity Tracking
 
-> No violations detected - table not needed
+> **Fill ONLY if Constitution Check has violations that must be justified**
 
-## Phase 0: Research & Migration Strategy
-
-### Research Tasks
-
-1. **Python to TypeScript Port Best Practices**
-   - Decision needed: How to handle Python glob patterns in Node.js
-   - Decision needed: Best practices for CLI argument parsing (commander vs yargs vs clipanion)
-   - Decision needed: Error handling patterns in async TypeScript
-
-2. **Git Operations in Node.js**
-   - Research: simple-git vs nodegit vs dugite
-   - Decision needed: How to handle git authentication for private repos
-   - Best practices: Progress reporting for long-running git clones
-
-3. **Filesystem Operations**
-   - Research: fs-extra vs native fs/promises
-   - Decision needed: Symlink strategy (Windows compatibility)
-   - Best practices: Atomic writes for registry.json
-
-4. **CLI Distribution**
-   - Research: npm global install vs npx vs standalone binary (pkg/nexe)
-   - Decision needed: How to bundle TypeScript for distribution
-   - Best practices: Cross-platform executable generation
-
-### Unknowns to Resolve
-
-- **NEEDS CLARIFICATION**: Should we support Python 3.x alongside Node.js during migration?
-  - Provisional: No, clean break migration with deprecation notice
-
-- **NEEDS CLARIFICATION**: How to handle existing user data (registry.json format changes)?
-  - Provisional: Maintain backward compatibility, no format changes
-
-- **NEEDS CLARIFICATION**: Migration timeline and backward compatibility period
-  - Provisional: Single migration, no compatibility layer needed
-
-## Phase 1: Design Artifacts
-
-### Deliverables
-
-1. **data-model.md**: TypeScript interfaces for:
-   - Registry structure
-   - Plugin metadata
-   - Component types (Command, Agent, Skill, Hook, MCP)
-   - ActiveConfig structure
-   - CLI command contracts
-
-2. **contracts/**: API contracts for:
-   - CLI command signatures (discover, add-plugin, select, apply, status)
-   - Registry operations (load, save, filter, validate)
-   - Git operations (clone, pull, validate)
-   - Filesystem operations (copy, symlink, backup)
-   - TUI interface (buildTree, flatten, selection handling)
-
-3. **quickstart.md**: Developer guide for:
-   - Setting up TypeScript development environment
-   - Running tests
-   - Building and testing CLI locally
-   - Contributing to the migration
-
-## Phase 2: Implementation Tasks
-
-**Note**: This section will be populated by `/speckit.tasks` command after Phase 1 completes.
-
-Tasks will include:
-- Port registry operations to TypeScript
-- Port discovery logic to TypeScript
-- Port add-plugin functionality
-- Integrate with existing blessed TUI
-- Create unified CLI entry point
-- Migrate integration tests
-- Create npm package configuration
-- Update documentation
-
-## Migration Milestones
-
-### M1: Core Library Port (Week 1)
-- ✅ TypeScript project setup
-- ✅ Port registry.ts operations
-- ✅ Port filesystem.ts utilities
-- ✅ Unit tests for ported code
-
-### M2: CLI Commands Port (Week 2)
-- ✅ Port discover command
-- ✅ Port add-plugin command
-- ✅ Integrate with existing select (blessed)
-- ✅ CLI entry point and routing
-
-### M3: Testing & Integration (Week 3)
-- ✅ Integration tests migrated
-- ✅ End-to-end workflow tests
-- ✅ Documentation updates
-- ✅ npm package ready
-
-### M4: New Features (Week 4)
-- ✅ Implement apply command
-- ✅ Implement status command
-- ✅ Final testing and polish
-
-## Success Metrics
-
-- ✅ All existing functionality works in TypeScript
-- ✅ All tests pass (unit + integration)
-- ✅ Installation is `npm install -g curator` (single command)
-- ✅ No Python dependencies required
-- ✅ Performance meets or exceeds Python version
-- ✅ Documentation complete and accurate
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |

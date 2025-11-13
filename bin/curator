@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+
+/**
+ * Curator CLI Executable
+ *
+ * This is the entry point for the curator command when installed globally.
+ * It simply requires and runs the compiled CLI from dist/cli.js
+ */
+
+require('../dist/cli.js');

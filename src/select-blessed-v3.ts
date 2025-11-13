@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import * as blessed from "blessed";
+import
+    * as blessed from "blessed";
 import { readFileSync, writeFileSync, renameSync, unlinkSync } from "fs";
 import { resolve } from "path";
-import { Registry, Plugin, TreeNode } from "./types";
+import { Registry, Plugin, TreeNode } from "./lib/types";
 
 // Load registry
 function loadRegistry(): Registry {
@@ -12,7 +13,7 @@ function loadRegistry(): Registry {
     return JSON.parse(content);
   } catch (error: any) {
     if (error.code === 'ENOENT') {
-      throw new Error('Registry file not found. Run curator.py add-plugin first.');
+      throw new Error('Registry file not found. Run curator add-plugin first.');
     }
     if (error instanceof SyntaxError) {
       throw new Error(`Malformed registry.json: ${error.message}`);
@@ -61,11 +62,11 @@ function filterRegistry(registry: Registry, selectedIds: Set<string>): Registry 
 
     // T066: Plugin exclusion when zero components selected
     const hasComponents =
-      filteredPlugin.commands.length > 0 ||
-      filteredPlugin.agents.length > 0 ||
-      filteredPlugin.skills.length > 0 ||
-      filteredPlugin.hooks.length > 0 ||
-      filteredPlugin.mcps.length > 0;
+      (filteredPlugin.commands?.length || 0) > 0 ||
+      (filteredPlugin.agents?.length || 0) > 0 ||
+      (filteredPlugin.skills?.length || 0) > 0 ||
+      (filteredPlugin.hooks?.length || 0) > 0 ||
+      (filteredPlugin.mcps?.length || 0) > 0;
 
     if (hasComponents) {
       filtered.plugins.push(filteredPlugin);
@@ -135,14 +136,15 @@ function cleanup() {
 }
 
 // Main app
-function main() {
-  const registry = loadRegistry();
-  const selected = new Set<string>();
+export function main(): Promise<void> {
+  return new Promise((resolve) => {
+    const registry = loadRegistry();
+    const selected = new Set<string>();
 
-  const screen = blessed.screen({
-    smartCSR: true,
-    title: "Plugin Curator",
-  });
+    const screen = blessed.screen({
+      smartCSR: true,
+      title: "Plugin Curator",
+    });
 
   const titleBox = blessed.box({
     top: 0,
@@ -203,7 +205,7 @@ function main() {
       };
       return acc;
     }, {} as any),
-  });
+  } as any);
 
   screen.append(tabBar);
 
@@ -362,32 +364,24 @@ function main() {
     return ids;
   }
 
-  function updateTreeLabels(node: TreeNode): any {
-    const checkbox = getCheckbox(node.id, node);
-    const result: any = {
-      name: `${checkbox} ${node.name}`,
-      id: node.id,
-      extended: node.extended !== undefined ? node.extended : true,
-    };
-
-    if (node.children) {
-      result.children = node.children.map(child => updateTreeLabels(child));
-    }
-
-    return result;
-  }
 
   function switchToTab(tabIndex: number, preservePosition?: number) {
     if (isChangingTab) return;
+    if (!screen || (screen as any).destroyed) return;
     isChangingTab = true;
 
     currentTabIndex = tabIndex;
     const plugin = registry.plugins[tabIndex];
 
-    contentBox.children.forEach((child: any) => child.detach());
+    // Clean up event listeners before detaching to prevent memory leaks
+    contentBox.children.forEach((child: any) => {
+      if (child.removeAllListeners) {
+        child.removeAllListeners('select');
+      }
+      child.detach();
+    });
 
     const treeData = buildTreeData(plugin);
-    const treeDataWithCheckboxes = updateTreeLabels(treeData);
 
     // Flatten tree to list with proper labels
     const flatItems: Array<{label: string, id: string, node: TreeNode}> = [];
@@ -411,6 +405,7 @@ function main() {
     flattenTree(treeData);
 
     currentTree = blessed.list({
+      screen: screen,
       top: 0,
       left: 0,
       width: "100%-2",
@@ -436,7 +431,7 @@ function main() {
       },
     });
 
-    currentTree.on('select', (item: any, index: number) => {
+    currentTree.on('select', (_item: any, index: number) => {
       const selectedItem = flatItems[index];
       if (!selectedItem) return;
 
@@ -501,51 +496,59 @@ function main() {
   });
 
   // Confirm - T074-T079: TUI Integration
-  screen.key(["enter"], () => {
-    // T075: Collect selected component IDs (filter out section/root nodes)
-    const selectedItems = Array.from(selected).filter(
-      id => !id.includes(":section:") && !id.endsWith(":root")
-    );
+    screen.key(["enter"], () => {
+      // Guard: Don't destroy screen during tab switches
+      if (isChangingTab) return;
 
-    screen.destroy();
-    cleanup();
+      // T075: Collect selected component IDs (filter out section/root nodes)
+      const selectedItems = Array.from(selected).filter(
+        id => !id.includes(":section:") && !id.endsWith(":root")
+      );
 
-    // T079: Handle empty selection case
-    if (selectedItems.length === 0) {
-      console.log('No items selected. Exiting without creating active-config.json');
-      process.exit(0);
-    }
+      screen.destroy();
+      cleanup();
 
-    try {
-      // T076: Call filterRegistry() with registry and selected IDs
-      const selectedIds = new Set(selectedItems);
-      const filteredRegistry = filterRegistry(registry, selectedIds);
+      // T079: Handle empty selection case
+      if (selectedItems.length === 0) {
+        console.log('No items selected. Exiting without creating active-config.json');
+        resolve();
+        return;
+      }
 
-      // T077: Call writeActiveConfig() to generate active-config.json
-      writeActiveConfig(filteredRegistry);
-      // T078: Success message already shown by writeActiveConfig()
+      try {
+        // T076: Call filterRegistry() with registry and selected IDs
+        const selectedIds = new Set(selectedItems);
+        const filteredRegistry = filterRegistry(registry, selectedIds);
 
-      process.exit(0);
-    } catch (error: any) {
-      console.error('Error generating active-config.json:', error.message);
-      process.exit(1);
-    }
+        // T077: Call writeActiveConfig() to generate active-config.json
+        writeActiveConfig(filteredRegistry);
+        // T078: Success message already shown by writeActiveConfig()
+
+        resolve();
+      } catch (error: any) {
+        console.error('Error generating active-config.json:', error.message);
+        process.exit(1);
+      }
+    });
+
+    // Quit
+    screen.key(["q", "C-c"], () => {
+      screen.destroy();
+      cleanup();
+      resolve();
+    });
+
+    screen.render();
   });
-
-  // Quit
-  screen.key(["q", "C-c"], () => {
-    screen.destroy();
-    cleanup();
-    process.exit(0);
-  });
-
-  screen.render();
 }
 
-try {
-  main();
-} catch (error) {
-  cleanup();
-  console.error("Error:", error);
-  process.exit(1);
+// Only run if executed directly (not imported)
+if (require.main === module) {
+  try {
+    main();
+  } catch (error) {
+    cleanup();
+    console.error("Error:", error);
+    process.exit(1);
+  }
 }

@@ -49,7 +49,16 @@
       "Bash(npm install:*)",
       "Bash(npm run select:*)",
       "Bash(mcp__superflag__get_directives)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(npm run build:*)",
+      "Bash(node dist/cli.js --help)",
+      "Bash(npm test:*)",
+      "Bash(node:*)",
+      "Bash(npx tsx:*)",
+      "Bash(find:*)",
+      "Bash(npx tsc:*)",
+      "Bash(git rm:*)",
+      "Bash(git reset:*)"
     ],
     "deny": [],
     "ask": []

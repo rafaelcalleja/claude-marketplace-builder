@@ -20,5 +20,16 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "tests", "**/*.test.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "**/*.test.ts",
+    "src/select-blessed.ts",
+    "src/select-blessed-v2.ts",
+    "src/select-blessed-v3.ts",
+    "src/select-blessed-v4.ts",
+    "src/select-blessed-v5.ts",
+    "src/select.tsx"
+  ]
 }

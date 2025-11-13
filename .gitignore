@@ -50,9 +50,14 @@ active-config.json
 *.log
 .env
 .env.*
+.archive/
 
 # Testing
 .pytest_cache/
 .coverage
 htmlcov/
 coverage/
+
+# Downloaded content
+marketplaces/
+plugins/

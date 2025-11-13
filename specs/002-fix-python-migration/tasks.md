@@ -191,8 +191,8 @@
 
 - [X] T068 [P] Update README.md with migration fix details
 - [X] T069 [P] Document plugin.json format in docs or README
-- [ ] T070 [P] Add examples of custom paths usage
-- [ ] T071 Commit all changes with descriptive message per problem
+- [X] T070 [P] Add examples of custom paths usage
+- [X] T071 Commit all changes with descriptive message per problem
 
 ---
 

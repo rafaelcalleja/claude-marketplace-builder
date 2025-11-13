@@ -27,4 +27,8 @@ module.exports = {
       },
     }],
   },
+  transformIgnorePatterns: [
+    'node_modules/(?!(chalk|#ansi-styles|#supports-color)/)',
+  ],
+  extensionsToTreatAsEsm: ['.ts'],
 };
