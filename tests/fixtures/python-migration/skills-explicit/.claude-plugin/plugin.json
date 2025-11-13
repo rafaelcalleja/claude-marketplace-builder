@@ -1,0 +1,4 @@
+{
+  "name": "skills-explicit-plugin",
+  "skills": ["custom/skill-a", "custom/skill-b"]
+}

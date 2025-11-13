@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks-handlers/session-start.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": ".*deploy.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/check-deployment.sh"
+          }
+        ]
+      },
+      {
+        "matcher": ".*test.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/run-tests.sh"
+          },
+          {
+            "type": "log",
+            "message": "Running tests"
+          }
+        ]
+      }
+    ]
+  }
+}

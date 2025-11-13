@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "custom-server-1": {
+      "command": "node",
+      "args": ["server1.js"]
+    },
+    "custom-server-2": {
+      "command": "node",
+      "args": ["server2.js"]
+    }
+  }
+}

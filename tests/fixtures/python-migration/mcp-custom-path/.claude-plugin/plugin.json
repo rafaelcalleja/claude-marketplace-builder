@@ -1,0 +1,4 @@
+{
+  "name": "mcp-custom-path-plugin",
+  "mcpServers": "config/mcp-servers.json"
+}

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tavily-remote": {
+      "command": "npx",
+      "args": ["-y", "@tavily/mcp-server"]
+    },
+    "grep-mcp": {
+      "command": "npx",
+      "args": ["-y", "grep-mcp"]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@sequential-thinking/mcp"]
+    }
+  }
+}
