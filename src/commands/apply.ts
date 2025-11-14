@@ -286,9 +286,10 @@ function extractHookScripts(plugins: Plugin[]): Map<string, string> {
         const cmd = hook.config.command;
 
         // Extract path from ${CLAUDE_PLUGIN_ROOT}/path/to/script.sh
-        const match = cmd.match(/\$\{CLAUDE_PLUGIN_ROOT\}\/(.+)/);
+        // Use \S+ to capture non-whitespace characters only (excludes arguments)
+        const match = cmd.match(/\$\{CLAUDE_PLUGIN_ROOT\}\/(\S+)/);
         if (match) {
-          const relativePath = match[1]; // e.g., "hooks-handlers/session-start.sh"
+          const relativePath = match[1]; // e.g., "hooks-handlers/session-start.sh" (without args)
           const sourcePath = join(plugin.source!, relativePath);
 
           // Use relative path as key to avoid duplicates

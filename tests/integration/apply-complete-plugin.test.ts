@@ -587,4 +587,172 @@ describe('Apply Command - Complete Plugin Structure', () => {
     const content2 = readFileSync(join(outputDir, 'hooks-handlers/script2.sh'), 'utf-8');
     expect(content2).toContain('script2');
   });
+
+  it('should copy all hook scripts from a single plugin with multiple hooks', async () => {
+    // Create plugin with multiple hooks pointing to different scripts
+    const pluginDir = join(marketplaceDir, 'multi-hook-plugin');
+    mkdirSync(join(pluginDir, 'hooks-handlers'), { recursive: true });
+
+    // Create three different hook scripts
+    writeFileSync(
+      join(pluginDir, 'hooks-handlers/session-start.sh'),
+      '#!/bin/bash\necho "session start"'
+    );
+    writeFileSync(
+      join(pluginDir, 'hooks-handlers/session-end.sh'),
+      '#!/bin/bash\necho "session end"'
+    );
+    writeFileSync(
+      join(pluginDir, 'hooks-handlers/tool-use.sh'),
+      '#!/bin/bash\necho "tool use"'
+    );
+
+    // Create active config with multiple hooks in ONE plugin
+    const activeConfig = {
+      version: '1.0',
+      plugins: [{
+        name: 'multi-hook-plugin',
+        source: pluginDir,
+        commands: [],
+        agents: [],
+        skills: [],
+        hooks: [
+          {
+            id: 'multi-hook-plugin:SessionStart:0',
+            event: 'SessionStart',
+            config: {
+              type: 'command',
+              command: '${CLAUDE_PLUGIN_ROOT}/hooks-handlers/session-start.sh'
+            }
+          },
+          {
+            id: 'multi-hook-plugin:SessionEnd:0',
+            event: 'SessionEnd',
+            config: {
+              type: 'command',
+              command: '${CLAUDE_PLUGIN_ROOT}/hooks-handlers/session-end.sh'
+            }
+          },
+          {
+            id: 'multi-hook-plugin:ToolUse:0',
+            event: 'ToolUse',
+            config: {
+              type: 'command',
+              command: '${CLAUDE_PLUGIN_ROOT}/hooks-handlers/tool-use.sh'
+            }
+          }
+        ],
+        mcps: []
+      }]
+    };
+    writeFileSync(activeConfigPath, JSON.stringify(activeConfig, null, 2));
+
+    // Apply
+    await applyConfig({
+      configPath: activeConfigPath,
+      outputDir: outputDir
+    });
+
+    // Verify ALL three scripts were copied
+    const script1Path = join(outputDir, 'hooks-handlers/session-start.sh');
+    const script2Path = join(outputDir, 'hooks-handlers/session-end.sh');
+    const script3Path = join(outputDir, 'hooks-handlers/tool-use.sh');
+
+    expect(existsSync(script1Path)).toBe(true);
+    expect(existsSync(script2Path)).toBe(true);
+    expect(existsSync(script3Path)).toBe(true);
+
+    const content1 = readFileSync(script1Path, 'utf-8');
+    expect(content1).toContain('session start');
+
+    const content2 = readFileSync(script2Path, 'utf-8');
+    expect(content2).toContain('session end');
+
+    const content3 = readFileSync(script3Path, 'utf-8');
+    expect(content3).toContain('tool use');
+  });
+
+  it('should extract script paths correctly from hook commands with arguments', async () => {
+    // Create plugin with hooks that have command-line arguments
+    const pluginDir = join(marketplaceDir, 'args-plugin');
+    mkdirSync(join(pluginDir, 'hooks'), { recursive: true });
+
+    // Create a single script used by multiple hooks with different arguments
+    writeFileSync(
+      join(pluginDir, 'hooks/capture-events.ts'),
+      '#!/usr/bin/env node\nconsole.log(process.argv);'
+    );
+
+    // Create another script without arguments
+    writeFileSync(
+      join(pluginDir, 'hooks/session-summary.ts'),
+      '#!/usr/bin/env node\nconsole.log("summary");'
+    );
+
+    // Create active config with hooks that have command arguments
+    const activeConfig = {
+      version: '1.0',
+      plugins: [{
+        name: 'args-plugin',
+        source: pluginDir,
+        commands: [],
+        agents: [],
+        skills: [],
+        hooks: [
+          {
+            id: 'args-plugin:PreToolUse:0',
+            event: 'PreToolUse',
+            config: {
+              type: 'command',
+              matcher: '*',
+              command: '${CLAUDE_PLUGIN_ROOT}/hooks/capture-events.ts --event-type PreToolUse'
+            }
+          },
+          {
+            id: 'args-plugin:PostToolUse:1',
+            event: 'PostToolUse',
+            config: {
+              type: 'command',
+              matcher: '*',
+              command: '${CLAUDE_PLUGIN_ROOT}/hooks/capture-events.ts --event-type PostToolUse'
+            }
+          },
+          {
+            id: 'args-plugin:SessionEnd:2',
+            event: 'SessionEnd',
+            config: {
+              type: 'command',
+              command: '${CLAUDE_PLUGIN_ROOT}/hooks/session-summary.ts'
+            }
+          }
+        ],
+        mcps: []
+      }]
+    };
+    writeFileSync(activeConfigPath, JSON.stringify(activeConfig, null, 2));
+
+    // Apply
+    await applyConfig({
+      configPath: activeConfigPath,
+      outputDir: outputDir
+    });
+
+    // Verify scripts were copied WITHOUT arguments in filename
+    const captureEventsPath = join(outputDir, 'hooks/capture-events.ts');
+    const sessionSummaryPath = join(outputDir, 'hooks/session-summary.ts');
+
+    expect(existsSync(captureEventsPath)).toBe(true);
+    expect(existsSync(sessionSummaryPath)).toBe(true);
+
+    // Verify the file with arguments should be copied ONCE (not multiple times with different arg names)
+    const captureContent = readFileSync(captureEventsPath, 'utf-8');
+    expect(captureContent).toContain('process.argv');
+
+    const summaryContent = readFileSync(sessionSummaryPath, 'utf-8');
+    expect(summaryContent).toContain('summary');
+
+    // Verify malformed paths with arguments don't exist
+    expect(existsSync(join(outputDir, 'hooks/capture-events.ts --event-type PreToolUse'))).toBe(false);
+    expect(existsSync(join(outputDir, 'hooks/capture-events.ts --event-type PostToolUse'))).toBe(false);
+  });
 });
