@@ -251,21 +251,21 @@ describe('End-to-End Integration with Custom Paths', () => {
 
       // Verify Plugin 1
       const p1 = registry.plugins.find(p => p.name === 'plugin-1');
-      expect(p1).toBeDefined();
+      // toBeDefined() redundante - toHaveLength ya falla si p1 es undefined
       expect(p1?.commands).toHaveLength(2);
       expect(p1?.commands).toContain('custom-cmds/cmd1.md');
       expect(p1?.commands).toContain('custom-cmds/cmd2.md');
 
       // Verify Plugin 2
       const p2 = registry.plugins.find(p => p.name === 'plugin-2');
-      expect(p2).toBeDefined();
+      // toBeDefined() redundante - toHaveLength ya falla si p2 es undefined
       expect(p2?.agents).toHaveLength(2);
       expect(p2?.agents).toContain('agents/agent1.md');
       expect(p2?.agents).toContain('agents/agent2.md');
 
       // Verify Plugin 3
       const p3 = registry.plugins.find(p => p.name === 'plugin-3');
-      expect(p3).toBeDefined();
+      // toBeDefined() redundante - toContain ya falla si p3 es undefined
       expect(p3?.commands).toContain('my-commands/cmd.md'); // Custom
       expect(p3?.agents).toContain('agents/agent.md'); // Default
 
@@ -432,7 +432,7 @@ describe('End-to-End Integration with Custom Paths', () => {
         // Verify all previous plugins still exist
         for (let j = 0; j <= i; j++) {
           const p = registry.plugins.find(p => p.name === `plugin-${j}`);
-          expect(p).toBeDefined();
+          // toBeDefined() redundante - toContain ya falla si p es undefined
           expect(p?.commands).toContain(`custom-${j}/cmd-${j}.md`);
         }
 

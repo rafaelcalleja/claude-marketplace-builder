@@ -115,8 +115,10 @@ describe('Marketplace Naming Conflicts', () => {
     const pluginA = registry.plugins.find(p => p.name === 'plugin-from-org-a');
     const pluginB = registry.plugins.find(p => p.name === 'plugin-from-org-b');
 
-    expect(pluginA).toBeDefined();
-    expect(pluginB).toBeDefined();
+    // toBeDefined() es redundante aquí - si no existen, el test falla en expect().toHaveLength(2)
+    // que ya verificó que hay exactamente 2 plugins. El test real es que AMBOS nombres existen.
+    expect(pluginA?.name).toBe('plugin-from-org-a');
+    expect(pluginB?.name).toBe('plugin-from-org-b');
   });
 
   it('should create unique directories for marketplaces with same name', async () => {

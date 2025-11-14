@@ -165,13 +165,13 @@ describe('Hook Selection Integration', () => {
 
     // First plugin
     const securityPlugin = activeConfig.plugins.find(p => p.name === 'security-guidance');
-    expect(securityPlugin).toBeDefined();
+    // expect(securityPlugin).toBeDefined(); - REDUNDANTE: toHaveLength ya verifica que existe
     expect(securityPlugin?.hooks).toHaveLength(1);
     expect(securityPlugin?.hooks?.[0]?.id).toBe('security-guidance:PostToolUse:1');
 
     // Second plugin
     const outputPlugin = activeConfig.plugins.find(p => p.name === 'output-style');
-    expect(outputPlugin).toBeDefined();
+    // expect(outputPlugin).toBeDefined(); - REDUNDANTE: toHaveLength ya verifica que existe
     expect(outputPlugin?.hooks).toHaveLength(1);
     expect(outputPlugin?.hooks?.[0]?.id).toBe('output-style:PreToolUse:0');
   });
@@ -216,12 +216,12 @@ describe('Hook Selection Integration', () => {
     const activeConfig = filterRegistry(registry, selectedIds);
 
     const hook = activeConfig.plugins[0].hooks?.[0];
-    expect(hook).toBeDefined();
+    // expect(hook).toBeDefined(); - REDUNDANTE: hook?.id ya verifica que existe
 
     // Verify complete hook structure
     expect(hook?.id).toBe('security-guidance:PreToolUse:0');
     expect(hook?.event).toBe('PreToolUse');
-    expect(hook?.config).toBeDefined();
+    // expect(hook?.config).toBeDefined(); - REDUNDANTE: hook?.config.type ya verifica que existe
     expect(hook?.config.type).toBe('command');
     expect(hook?.config.matcher).toBe('Edit');
     expect(hook?.config.command).toBe('python hooks/check-edit.py');
