@@ -31,11 +31,11 @@ describe('Hook Selection Filtering', () => {
         skills: plugin.skills?.filter(skill =>
           selectedIds.has(`${plugin.name}:skill:${skill}`)
         ) || [],
-        hooks: plugin.hooks?.filter((hook) =>
-          selectedIds.has(hook.id)
+        hooks: plugin.hooks?.filter((hook, idx) =>
+          selectedIds.has(`${plugin.name}:hook:${hook.event}:${idx}`)
         ) || [],
         mcps: plugin.mcps?.filter(mcp =>
-          selectedIds.has(mcp.id)
+          selectedIds.has(`${plugin.name}:mcp:${mcp.name}`)
         ) || []
       };
 
@@ -89,16 +89,16 @@ describe('Hook Selection Filtering', () => {
       ]
     };
 
-    // When: User selects only the first hook using the ID from hook.id
-    // This is what the tree generates (line 299 in select-blessed-v3.ts)
-    const selectedIds = new Set(['test-plugin:PreToolUse:0']);
+    // When: User selects only the first hook
+    // Format: ${plugin.name}:hook:${hook.event}:${idx}
+    const selectedIds = new Set(['test-plugin:hook:PreToolUse:0']);
 
     // Then: Active config should contain only that hook
     const activeConfig = filterRegistry(registry, selectedIds);
 
     expect(activeConfig.plugins).toHaveLength(1);
     expect(activeConfig.plugins[0].hooks).toHaveLength(1);
-    expect(activeConfig.plugins[0].hooks?.[0]?.id).toBe('test-plugin:PreToolUse:0');
+    expect(activeConfig.plugins[0].hooks?.[0]?.event).toBe('PreToolUse');
     expect(activeConfig.plugins[0].commands).toHaveLength(0);  // No commands selected
     expect(activeConfig.plugins[0].mcps).toHaveLength(0);  // No MCPs selected
   });
@@ -125,9 +125,9 @@ describe('Hook Selection Filtering', () => {
       ]
     };
 
-    // User selects the plugin section AND the specific hook
+    // User selects the specific hook with correct format
     const selectedIds = new Set([
-      'test-plugin:PreToolUse:0'  // Specific hook with correct format
+      'test-plugin:hook:PreToolUse:0'  // Format: ${plugin.name}:hook:${event}:${idx}
     ]);
 
     const activeConfig = filterRegistry(registry, selectedIds);
@@ -167,17 +167,17 @@ describe('Hook Selection Filtering', () => {
       ]
     };
 
-    // Select first and third hook only
+    // Select first and third hook only (indices 0 and 2)
     const selectedIds = new Set([
-      'test-plugin:PreToolUse:0',
-      'test-plugin:PreToolUse:2'
+      'test-plugin:hook:PreToolUse:0',
+      'test-plugin:hook:PreToolUse:2'
     ]);
 
     const activeConfig = filterRegistry(registry, selectedIds);
 
     expect(activeConfig.plugins[0].hooks).toHaveLength(2);
-    expect(activeConfig.plugins[0].hooks?.[0]?.id).toBe('test-plugin:PreToolUse:0');
-    expect(activeConfig.plugins[0].hooks?.[1]?.id).toBe('test-plugin:PreToolUse:2');
+    expect(activeConfig.plugins[0].hooks?.[0]?.event).toBe('PreToolUse');
+    expect(activeConfig.plugins[0].hooks?.[1]?.event).toBe('PreToolUse');
   });
 
   it('should exclude plugin entirely when no hooks match selection', () => {
@@ -203,7 +203,7 @@ describe('Hook Selection Filtering', () => {
     };
 
     // Select a non-existent hook ID
-    const selectedIds = new Set(['non-existent:PreToolUse:0']);
+    const selectedIds = new Set(['non-existent:hook:PreToolUse:0']);
 
     const activeConfig = filterRegistry(registry, selectedIds);
 
