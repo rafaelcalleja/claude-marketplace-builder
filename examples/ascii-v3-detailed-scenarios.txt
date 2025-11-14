@@ -1,0 +1,403 @@
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                            VERSIÓN 3: MULTI-COLUMN DASHBOARD - ESCENARIOS DETALLADOS EN ASCII                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 1: VISTA INICIAL - FOCO EN PANEL DE PLUGINS
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24) ◀◀◀ ACTIVE       │ 🔧 COMPONENTS                                │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│ ▶ agent-sdk-dev                  │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │                                                  │
+│   pr-review-toolkit        [6]   │                                              │ Select a plugin to see its components           │
+│   security-guidance        [12]  │ (waiting for plugin selection...)            │                                                  │
+│   commit-commands          [3]   │                                              │                                                  │
+│   feature-dev              [6]   │                                              │                                                  │
+│   tdd-workflows            [6]   │                                              │                                                  │
+│   code-review-ai           [1]   │                                              │                                                  │
+│   agent-orchestration      [2]   │                                              │                                                  │
+│   llm-application-dev      [4]   │                                              │                                                  │
+│   frontend-mobile          [2]   │                                              │                                                  │
+│   backend-architect        [1]   │                                              │                                                  │
+│   devops-tools            [8]   │                                              │                                                  │
+│   testing-suite           [5]   │                                              │                                                  │
+│   monitoring              [3]   │                                              │                                                  │
+│   logging                 [2]   │                                              │                                                  │
+│   api-gateway             [4]   │                                              │                                                  │
+│   auth-service            [3]   │                                              │                                                  │
+│   cache-layer             [2]   │                                              │                                                  │
+│   database-tools          [7]   │                                              │                                                  │
+│   ml-pipeline             [9]   │                                              │                                                  │
+│   data-processing         [6]   │                                              │                                                  │
+│   ui-components          [12]   │                                              │                                                  │
+│   analytics               [5]   │                                              │                                                  │
+│   notifications           [3]   │                                              │                                                  │
+│   workflows               [4]   │                                              │                                                  │
+│                                  │                                              │                                                  │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: plugins ◀◀◀               │               Selected: 0 / 156              │              ↑↓: Navigate | Enter: View Components │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ESTADO: Inicio, ningún plugin seleccionado, esperando navegación
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 2: NAVEGANDO AL SEGUNDO PLUGIN - FOCO SIGUE EN PLUGINS
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24) ◀◀◀ ACTIVE       │ 🔧 COMPONENTS                                │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev                  │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │                                                  │
+│ ▶ pr-review-toolkit        [6]   │                                              │ Select a plugin to see its components           │
+│   security-guidance        [12]  │ (waiting for plugin selection...)            │                                                  │
+│   commit-commands          [3]   │                                              │                                                  │
+│   feature-dev              [6]   │                                              │                                                  │
+│   tdd-workflows            [6]   │                                              │                                                  │
+│   code-review-ai           [1]   │                                              │                                                  │
+│   agent-orchestration      [2]   │                                              │                                                  │
+│   llm-application-dev      [4]   │                                              │                                                  │
+│   frontend-mobile          [2]   │                                              │                                                  │
+│   backend-architect        [1]   │                                              │                                                  │
+│   devops-tools            [8]   │                                              │                                                  │
+│   testing-suite           [5]   │                                              │                                                  │
+│   monitoring              [3]   │                                              │                                                  │
+│   logging                 [2]   │                                              │                                                  │
+│   api-gateway             [4]   │                                              │                                                  │
+│   auth-service            [3]   │                                              │                                                  │
+│   cache-layer             [2]   │                                              │                                                  │
+│   database-tools          [7]   │                                              │                                                  │
+│   ml-pipeline             [9]   │                                              │                                                  │
+│   data-processing         [6]   │                                              │                                                  │
+│   ui-components          [12]   │                                              │                                                  │
+│   analytics               [5]   │                                              │                                                  │
+│   notifications           [3]   │                                              │                                                  │
+│   workflows               [4]   │                                              │                                                  │
+│                                  │                                              │                                                  │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: plugins ◀◀◀               │               Selected: 0 / 156              │              Press → or Tab to view components     │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Presionaste ↓ para navegar al siguiente plugin
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 3: PRESIONASTE TAB - AHORA FOCO EN PANEL DE COMPONENTES
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)                  │ 🔧 PR-REVIEW-TOOLKIT ◀◀◀ ACTIVE             │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev                  │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │ review-pr                                        │
+│ → pr-review-toolkit        [6]   │                                              │                                                  │
+│   security-guidance        [12]  │ [ ] ⌘ review-pr                              │ Type: command                                    │
+│   commit-commands          [3]   │ [ ] 🤖 code-reviewer                         │ ID: pr-review-toolkit:command:0                  │
+│   feature-dev              [6]   │ [ ] 🤖 code-simplifier                       │                                                  │
+│   tdd-workflows            [6]   │ [ ] 🤖 comment-analyzer                      │ Status: ○ Not Selected                          │
+│   code-review-ai           [1]   │ [ ] 🤖 pr-test-analyzer                      │                                                  │
+│   agent-orchestration      [2]   │ [ ] 🤖 silent-failure-hunter                 │ ╭──────────────────────────────────────────────╮ │
+│   llm-application-dev      [4]   │ [ ] 🤖 type-design-analyzer                  │ │ Preview:                                     │ │
+│   frontend-mobile          [2]   │                                              │ │                                              │ │
+│   backend-architect        [1]   │                                              │ │ Command for reviewing pull requests          │ │
+│   devops-tools            [8]   │                                              │ │                                              │ │
+│   testing-suite           [5]   │                                              │ │ Capabilities:                                │ │
+│   monitoring              [3]   │                                              │ │ • Automated code review                      │ │
+│   logging                 [2]   │                                              │ │ • PR analysis                                │ │
+│   api-gateway             [4]   │                                              │ │ • Multi-agent collaboration                  │ │
+│   auth-service            [3]   │                                              │ ╰──────────────────────────────────────────────╯ │
+│   cache-layer             [2]   │                                              │                                                  │
+│   database-tools          [7]   │                                              │ ╭──────────────────────────────────────────────╮ │
+│   ml-pipeline             [9]   │                                              │ │ 📈 Selection Stats                           │ │
+│   data-processing         [6]   │                                              │ │                                              │ │
+│   ui-components          [12]   │                                              │ │ Total: 0 selected                            │ │
+│   analytics               [5]   │                                              │ │ Plugins: 0 active                            │ │
+│   notifications           [3]   │                                              │ │                                              │ │
+│   workflows               [4]   │                                              │ │ Commands: 0  Agents: 0                       │ │
+│                                  │                                              │ │ Skills: 0    Hooks: 0    MCPs: 0             │ │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: components ◀◀◀            │               Selected: 0 / 156              │              Space: Toggle | ↑↓: Navigate | Tab  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Presionaste Tab, ahora estás en el panel de componentes, puedes navegar con ↑↓ y seleccionar con Space
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 4: SELECCIONANDO COMPONENTES CON SPACE
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)                  │ 🔧 PR-REVIEW-TOOLKIT ◀◀◀ ACTIVE             │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev                  │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │ code-reviewer                                    │
+│ → pr-review-toolkit        [3]   │                                              │                                                  │
+│   security-guidance        [12]  │ [✓] ⌘ review-pr                              │ Type: agent                                      │
+│   commit-commands          [3]   │ [✓] 🤖 code-reviewer                         │ ID: pr-review-toolkit:agent:0                    │
+│   feature-dev              [6]   │ [ ] 🤖 code-simplifier                       │                                                  │
+│   tdd-workflows            [6]   │ [ ] 🤖 comment-analyzer                      │ Status: ✓ SELECTED                              │
+│   code-review-ai           [1]   │ [ ] 🤖 pr-test-analyzer                      │                                                  │
+│   agent-orchestration      [2]   │ [ ] 🤖 silent-failure-hunter                 │ ╭──────────────────────────────────────────────╮ │
+│   llm-application-dev      [4]   │ [✓] 🤖 type-design-analyzer                  │ │ Preview:                                     │ │
+│   frontend-mobile          [2]   │                                              │ │                                              │ │
+│   backend-architect        [1]   │                                              │ │ AI assistant for code review                 │ │
+│   devops-tools            [8]   │                                              │ │                                              │ │
+│   testing-suite           [5]   │                                              │ │ Capabilities:                                │ │
+│   monitoring              [3]   │                                              │ │ • Review code changes                        │ │
+│   logging                 [2]   │                                              │ │ • Identify issues                            │ │
+│   api-gateway             [4]   │                                              │ │ • Suggest improvements                       │ │
+│   auth-service            [3]   │                                              │ │ • Check best practices                       │ │
+│   cache-layer             [2]   │                                              │ ╰──────────────────────────────────────────────╯ │
+│   database-tools          [7]   │                                              │                                                  │
+│   ml-pipeline             [9]   │                                              │ ╭──────────────────────────────────────────────╮ │
+│   data-processing         [6]   │                                              │ │ 📈 Selection Stats                           │ │
+│   ui-components          [12]   │                                              │ │                                              │ │
+│   analytics               [5]   │                                              │ │ Total: 3 selected                            │ │
+│   notifications           [3]   │                                              │ │ Plugins: 1 active                            │ │
+│   workflows               [4]   │                                              │ │                                              │ │
+│                                  │                                              │ │ Commands: 1  Agents: 2                       │ │
+│                                  │                                              │ │ Skills: 0    Hooks: 0    MCPs: 0             │ │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: components ◀◀◀            │               Selected: 3 / 156              │              Space: Toggle | Tab: Next Pane       │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Seleccionaste 3 componentes con Space. Nota el contador [3] junto al plugin y las estadísticas actualizadas.
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 5: FILTRO ACTIVADO - PRESIONASTE "2" PARA VER SOLO AGENTS
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)                  │ 🔧 PR-REVIEW-TOOLKIT [🤖 FILTER ON]          │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev                  │ Filter: 1:⌘ [2:🤖] 3:★ 4:⚡ 5:⚙ 0:All       │ code-simplifier                                  │
+│ → pr-review-toolkit        [3]   │          ▲▲▲ ACTIVE                          │                                                  │
+│   security-guidance        [12]  │                                              │ Type: agent                                      │
+│   commit-commands          [3]   │ SHOWING ONLY AGENTS (6 total)                │ ID: pr-review-toolkit:agent:1                    │
+│   feature-dev              [6]   │                                              │                                                  │
+│   tdd-workflows            [6]   │ [✓] 🤖 code-reviewer                         │ Status: ○ Not Selected                          │
+│   code-review-ai           [1]   │ [ ] 🤖 code-simplifier                       │                                                  │
+│   agent-orchestration      [2]   │ [ ] 🤖 comment-analyzer                      │ ╭──────────────────────────────────────────────╮ │
+│   llm-application-dev      [4]   │ [ ] 🤖 pr-test-analyzer                      │ │ Preview:                                     │ │
+│   frontend-mobile          [2]   │ [ ] 🤖 silent-failure-hunter                 │ │                                              │ │
+│   backend-architect        [1]   │ [✓] 🤖 type-design-analyzer                  │ │ Simplifies complex code structures           │ │
+│   devops-tools            [8]   │                                              │ │                                              │ │
+│   testing-suite           [5]   │ PRESS 0 TO SHOW ALL                          │ │ Capabilities:                                │ │
+│   monitoring              [3]   │ PRESS 1 FOR COMMANDS                         │ │ • Refactor complex code                      │ │
+│   logging                 [2]   │ PRESS 3 FOR SKILLS                           │ │ • Remove redundancy                          │ │
+│   api-gateway             [4]   │ PRESS 4 FOR HOOKS                            │ │ • Improve readability                        │ │
+│   auth-service            [3]   │ PRESS 5 FOR MCPs                             │ │ • Suggest patterns                           │ │
+│   cache-layer             [2]   │                                              │ ╰──────────────────────────────────────────────╯ │
+│   database-tools          [7]   │                                              │                                                  │
+│   ml-pipeline             [9]   │                                              │ ╭──────────────────────────────────────────────╮ │
+│   data-processing         [6]   │                                              │ │ 📈 Selection Stats                           │ │
+│   ui-components          [12]   │                                              │ │                                              │ │
+│   analytics               [5]   │                                              │ │ Total: 3 selected                            │ │
+│   notifications           [3]   │                                              │ │ Plugins: 1 active                            │ │
+│   workflows               [4]   │                                              │ │                                              │ │
+│                                  │                                              │ │ Filtered: Showing 6 agents                   │ │
+│                                  │                                              │ │ Hidden: 1 command (press 0 to show)          │ │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: components ◀◀◀            │               Selected: 3 / 156              │              Filter: [🤖 AGENTS] | 0: Clear Filter │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Presionaste "2" para filtrar solo Agents. Ahora solo ves 6 agents del plugin. El comando está oculto.
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 6: CAMBIO A OTRO PLUGIN CON MUCHOS COMPONENTES
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)                  │ 🔧 SECURITY-GUIDANCE ◀◀◀ ACTIVE             │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev                  │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │ review-security                                  │
+│   pr-review-toolkit        [3]   │                                              │                                                  │
+│ → security-guidance        [8]   │ [ ] ⌘ review-security                        │ Type: command                                    │
+│   commit-commands          [3]   │ [ ] ⌘ audit-code                             │ ID: security-guidance:command:0                  │
+│   feature-dev              [6]   │ [ ] ⌘ scan-dependencies                      │                                                  │
+│   tdd-workflows            [6]   │ [ ] 🤖 security-auditor                      │ Status: ○ Not Selected                          │
+│   code-review-ai           [1]   │ [ ] 🤖 vulnerability-hunter                  │                                                  │
+│   agent-orchestration      [2]   │ [ ] ★ secure-coding-patterns                 │ ╭──────────────────────────────────────────────╮ │
+│   llm-application-dev      [4]   │ [ ] ⚡ PreToolUse: Edit|Write                │ │ Preview:                                     │ │
+│   frontend-mobile          [2]   │ [ ] ⚡ PostToolUse: Edit|Write               │ │                                              │ │
+│   backend-architect        [1]   │ [ ] ⚡ SessionStart: always                  │ │ Review code for security vulnerabilities     │ │
+│   devops-tools            [8]   │ [ ] ⚡ PreCommand: git                       │ │                                              │ │
+│   testing-suite           [5]   │ [ ] ⚙ security-scanner                       │ │ Features:                                    │ │
+│   monitoring              [3]   │ [ ] ⚙ vulnerability-db                       │ │ • SQL injection detection                    │ │
+│   logging                 [2]   │                                              │ │ • XSS vulnerability scanning                 │ │
+│   api-gateway             [4]   │ SCROLL: 12 components total                  │ │ • Authentication review                      │ │
+│   auth-service            [3]   │ ↑↓ to navigate                               │ │ • Dependency audit                           │ │
+│   cache-layer             [2]   │                                              │ │ • Best practices check                       │ │
+│   database-tools          [7]   │                                              │ ╰──────────────────────────────────────────────╯ │
+│   ml-pipeline             [9]   │                                              │                                                  │
+│   data-processing         [6]   │                                              │ ╭──────────────────────────────────────────────╮ │
+│   ui-components          [12]   │                                              │ │ 📈 Selection Stats                           │ │
+│   analytics               [5]   │                                              │ │                                              │ │
+│   notifications           [3]   │                                              │ │ Total: 3 selected                            │ │
+│   workflows               [4]   │                                              │ │ Plugins: 1 active                            │ │
+│                                  │                                              │ │                                              │ │
+│                                  │                                              │ │ Commands: 1  Agents: 2                       │ │
+│                                  │                                              │ │ Skills: 0    Hooks: 0    MCPs: 0             │ │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: components ◀◀◀            │               Selected: 3 / 156              │              Space: Toggle | 1-5: Filter by type  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Cambiaste a security-guidance (Tab ← para volver a plugins, ↓ para navegar, Tab → para volver a components)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 7: SELECCIÓN MASIVA - PRESIONASTE "a" (SELECT ALL)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)                  │ 🔧 SECURITY-GUIDANCE ◀◀◀ ACTIVE             │ 📊 PREVIEW                                       │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev          [2]    │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │ security-scanner                                 │
+│   pr-review-toolkit      [7]    │                                              │                                                  │
+│ → security-guidance     [12]    │ [✓] ⌘ review-security                        │ Type: mcp                                        │
+│   commit-commands        [3]    │ [✓] ⌘ audit-code                             │ ID: security-guidance:mcp:security-scanner       │
+│   feature-dev            [6]    │ [✓] ⌘ scan-dependencies                      │                                                  │
+│   tdd-workflows          [6]    │ [✓] 🤖 security-auditor                      │ Status: ✓ SELECTED                              │
+│   code-review-ai         [1]    │ [✓] 🤖 vulnerability-hunter                  │                                                  │
+│   agent-orchestration    [2]    │ [✓] ★ secure-coding-patterns                 │ ╭──────────────────────────────────────────────╮ │
+│   llm-application-dev    [4]    │ [✓] ⚡ PreToolUse: Edit|Write                │ │ Preview:                                     │ │
+│   frontend-mobile        [2]    │ [✓] ⚡ PostToolUse: Edit|Write               │ │                                              │ │
+│   backend-architect      [1]    │ [✓] ⚡ SessionStart: always                  │ │ MCP server for security scanning             │ │
+│   devops-tools          [8]    │ [✓] ⚡ PreCommand: git                       │ │                                              │ │
+│   testing-suite         [5]    │ [✓] ⚙ security-scanner                       │ │ Provides:                                    │ │
+│   monitoring            [3]    │ [✓] ⚙ vulnerability-db                       │ │ • CVE database access                        │ │
+│   logging               [2]    │                                              │ │ • OWASP top 10 checks                        │ │
+│   api-gateway           [4]    │ ALL SELECTED (12/12) ✓✓✓                     │ │ • Security report generation                 │ │
+│   auth-service          [3]    │ Press 'd' to deselect all                    │ │ • Compliance scanning                        │ │
+│   cache-layer           [2]    │                                              │ ╰──────────────────────────────────────────────╯ │
+│   database-tools        [7]    │                                              │                                                  │
+│   ml-pipeline           [9]    │                                              │ ╭──────────────────────────────────────────────╮ │
+│   data-processing       [6]    │                                              │ │ 📈 Selection Stats                           │ │
+│   ui-components        [12]    │                                              │ │                                              │ │
+│   analytics             [5]    │                                              │ │ Total: 156 selected ✓✓✓                      │ │
+│   notifications         [3]    │                                              │ │ Plugins: 24 active (ALL!)                    │ │
+│   workflows             [4]    │                                              │ │                                              │ │
+│                                  │                                              │ │ Commands: 45  Agents: 67                     │ │
+│                                  │                                              │ │ Skills: 18    Hooks: 21   MCPs: 5            │ │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: components ◀◀◀            │              Selected: 156 / 156 ✓✓✓        │              Press 'd' to clear | 's' to save     │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Presionaste "a" (select all). TODOS los componentes de TODOS los plugins están seleccionados.
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ESCENARIO 8: PANEL DE PREVIEW - PRESIONASTE TAB DOS VECES
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                                           ║
+║                                     Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)                  │ 🔧 SECURITY-GUIDANCE                         │ 📊 PREVIEW ◀◀◀ ACTIVE                           │
+├──────────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────┤
+│                                  │                                              │                                                  │
+│   agent-sdk-dev          [2]    │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All        │ security-scanner                                 │
+│   pr-review-toolkit      [7]    │                                              │ ══════════════════════════��═══════════════       │
+│ → security-guidance     [12]    │ [✓] ⌘ review-security                        │                                                  │
+│   commit-commands        [3]    │ [✓] ⌘ audit-code                             │ Type: mcp                                        │
+│   feature-dev            [6]    │ [✓] ⌘ scan-dependencies                      │ Plugin: security-guidance                        │
+│   tdd-workflows          [6]    │ [✓] 🤖 security-auditor                      │ ID: security-guidance:mcp:security-scanner       │
+│   code-review-ai         [1]    │ [✓] 🤖 vulnerability-hunter                  │                                                  │
+│   agent-orchestration    [2]    │ [✓] ★ secure-coding-patterns                 │ Status: ✓ SELECTED                              │
+│   llm-application-dev    [4]    │ [✓] ⚡ PreToolUse: Edit|Write                │                                                  │
+│   frontend-mobile        [2]    │ [✓] ⚡ PostToolUse: Edit|Write               │ ╭──────────────────────────────────────────────╮ │
+│   backend-architect      [1]    │ [✓] ⚡ SessionStart: always                  │ │ 📋 DETAILED PREVIEW                          │ │
+│   devops-tools          [8]    │ [✓] ⚡ PreCommand: git                       │ │                                              │ │
+│   testing-suite         [5]    │ [✓] ⚙ security-scanner                       │ │ MCP Server: Security Scanner                 │ │
+│   monitoring            [3]    │ [✓] ⚙ vulnerability-db                       │ │                                              │ │
+│   logging               [2]    │                                              │ │ Description:                                 │ │
+│   api-gateway           [4]    │                                              │ │ Comprehensive security scanning MCP server   │ │
+│   auth-service          [3]    │                                              │ │ that provides CVE database integration,      │ │
+│   cache-layer           [2]    │                                              │ │ OWASP Top 10 checks, and automated           │ │
+│   database-tools        [7]    │                                              │ │ compliance reporting.                        │ │
+│   ml-pipeline           [9]    │                                              │ │                                              │ │
+│   data-processing       [6]    │                                              │ │ Capabilities:                                │ │
+│   ui-components        [12]    │                                              │ │ • CVE database access                        │ │
+│   analytics             [5]    │                                              │ │ • OWASP Top 10 vulnerability checks          │ │
+│   notifications         [3]    │                                              │ │ • Security report generation                 │ │
+│   workflows             [4]    │                                              │ │ • Compliance scanning (SOC2, GDPR)           │ │
+│                                  │                                              │ │ • Automated remediation suggestions          │ │
+│                                  │                                              │ │                                              │ │
+│                                  │                                              │ │ Configuration:                               │ │
+│                                  │                                              │ │ command: npx                                 │ │
+│                                  │                                              │ │ args: ["-y", "@security/scanner"]            │ │
+│                                  │                                              │ ╰──────────────────────────────────────────────╯ │
+│                                  │                                              │                                                  │
+│                                  │                                              │ ╭──────────────────────────────────────────────╮ │
+│                                  │                                              │ │ 📈 Global Stats                              │ │
+│                                  │                                              │ │                                              │ │
+│                                  │                                              │ │ Total Selected: 156 / 156                    │ │
+│                                  │                                              │ │ Active Plugins: 24 / 24                      │ │
+│                                  │                                              │ │                                              │ │
+│                                  │                                              │ │ Breakdown:                                   │ │
+│                                  │                                              │ │ Commands: 45    Agents: 67                   │ │
+│                                  │                                              │ │ Skills: 18      Hooks: 21                    │ │
+│                                  │                                              │ │ MCPs: 5                                      │ │
+│                                  │                                              │ ╰──────────────────────────────────────────────╯ │
+└──────────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: preview ◀◀◀               │              Selected: 156 / 156 ✓✓✓        │              Tab: Back to plugins | ←: Previous   │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ACCIÓN: Presionaste Tab dos veces, ahora estás en el panel de Preview (solo lectura, con detalles expandidos)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,88 @@
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ Plugin Curator - Flat List View                                                 ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+Selected: 12 | ↑↓: Navigate | Space: Toggle | /: Search | Enter: Save | q: Quit
+
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ Search: security_                                                                │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+   SECURITY-GUIDANCE
+     ⌘ COMMANDS (3)
+       [✓] review-security
+       [ ] audit-code
+       [ ] scan-dependencies
+     🤖 AGENTS (2)
+       [✓] security-auditor
+       [ ] vulnerability-hunter
+     ★ SKILLS (1)
+       [ ] secure-coding-patterns
+     ⚡ HOOKS (4)
+       [✓] PreToolUse: Edit|Write (security-check.sh)
+       [ ] PostToolUse: Edit|Write (format-validation.sh)
+       [ ] SessionStart: always (init-security.sh)
+       [ ] PreCommand: git (commit-scan.sh)
+     ⚙ MCPs (2)
+       [✓] security-scanner
+       [ ] vulnerability-db
+
+   PR-REVIEW-TOOLKIT
+     ⌘ COMMANDS (1)
+       [ ] review-pr
+     🤖 AGENTS (6)
+       [ ] code-reviewer
+       [ ] code-simplifier
+       [ ] comment-analyzer
+       [ ] pr-test-analyzer
+       [ ] silent-failure-hunter
+       [ ] type-design-analyzer
+
+   FEATURE-DEV
+     ⌘ COMMANDS (2)
+       [ ] new-feature
+       [ ] feature-test
+     🤖 AGENTS (4)
+       [ ] code-architect
+       [ ] code-explorer
+       [ ] code-reviewer
+       [ ] docs-architect
+
+   COMMIT-COMMANDS
+     ⌘ COMMANDS (3)
+       [ ] clean-gone
+       [ ] commit-push-pr
+       [ ] commit
+
+   TDD-WORKFLOWS
+     ⌘ COMMANDS (4)
+       [ ] tdd-cycle
+       [ ] tdd-green
+       [ ] tdd-red
+       [ ] tdd-refactor
+     🤖 AGENTS (2)
+       [ ] code-reviewer
+       [ ] tdd-orchestrator
+
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ Showing 35 of 156 items (filtered by "security")                                │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════════
+
+CARACTERÍSTICAS:
+✓ Navegación rápida con flechas ↑↓
+✓ Búsqueda incremental con /
+✓ Selección con Space
+✓ Vista compacta - máxima densidad
+✓ Indentación visual clara
+✓ Emojis para identificación rápida
+✓ Contador de selección en tiempo real
+
+MEJOR PARA:
+• Usuarios de teclado
+• Terminales pequeñas (80x24)
+• Selección rápida
+• Flujo de trabajo ágil
+
+LÍNEAS DE CÓDIGO: ~220

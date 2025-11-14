@@ -1,0 +1,124 @@
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                    COMPARACIÓN DE LAS 3 VERSIONES INK - ASCII EDITION                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┬────────────────────────────┬────────────────────────────┬───────────────────────────────────┐
+│                      │ V1: FLAT LIST              │ V2: CARD GRID              │ V3: MULTI-COLUMN DASHBOARD        │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ VISUAL               │   SECURITY-GUIDANCE        │ ┏━━━━━━━━━━━━━━━━━━━━━━┓  │ ┌────────┬─────────┬──────────┐  │
+│ PREVIEW              │     ⌘ COMMANDS (3)         │ ┃ SECURITY-GUIDANCE    ┃  │ │ PLUGINS│ COMPS   │ PREVIEW  │  │
+│                      │       [✓] review-security  │ ┃ ███████░  66%        ┃  │ │ ▶ sec  │ [✓] cmd │ Details  │  │
+│                      │       [ ] audit-code       │ ┃ ⌘ 3 🤖 2 ★ 1 ⚡ 4    ┃  │ │   pr   │ [ ] cmd │ Stats    │  │
+│                      │     🤖 AGENTS (2)          │ ┗━━━━━━━━━━━━━━━━━━━━━━┛  │ │   feat │ [✓] agt │ Preview  │  │
+│                      │       [✓] security-auditor │                            │ └────────┴─────────┴──────────┘  │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ COMPLEJIDAD          │ ⭐ BAJA                    │ ⭐⭐ MEDIA                 │ ⭐⭐⭐ ALTA                        │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ LÍNEAS DE CÓDIGO     │ ~220 líneas                │ ~280 líneas                │ ~350 líneas                       │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ TERMINAL MÍNIMA      │ 80x24                      │ 100x30                     │ 120x40                            │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ VELOCIDAD NAV.       │ ⚡⚡⚡ RÁPIDA               │ ⚡⚡ MEDIA                  │ ⚡⚡⚡ RÁPIDA                       │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ VISUAL APPEAL        │ ⭐⭐                       │ ⭐⭐⭐⭐                    │ ⭐⭐⭐⭐⭐                         │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ INFO DENSITY         │ ALTA                       │ MEDIA                      │ MÁXIMA                            │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ LEARNING CURVE       │ ⚡ FÁCIL                   │ ⚡ FÁCIL                   │ ⚡⚡ MEDIA                         │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ BÚSQUEDA             │ ✓ Incremental con /        │ ✗ No incluida              │ ✗ No incluida                     │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ FILTROS              │ ✗ Solo búsqueda            │ ✗ No tiene                 │ ✓ Por tipo (1-5 keys)             │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ VISTA DOBLE          │ ✗ Una sola vista           │ ✓ Grid → Detalle           │ ✓ 3 paneles simultáneos           │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ PROGRESS BARS        │ ✗ No tiene                 │ ✓ Animadas █████░          │ ✓ Estadísticas numéricas          │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ PREVIEW PANEL        │ ✗ No tiene                 │ ✗ No tiene                 │ ✓ Panel dedicado                  │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ STATS EN TIEMPO REAL │ ✓ Contador básico          │ ✓ Porcentajes por plugin   │ ✓ Dashboard completo              │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ SELECT ALL/CLEAR     │ ✗ No incluido              │ ✓ Space en plugin          │ ✓ Atajos globales (a/d)           │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ ATAJOS DE TECLADO    │ 5 básicos                  │ 6 básicos                  │ 15+ avanzados                     │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ MEJOR PARA           │ • Eficiencia               │ • Discovery                │ • Power Users                     │
+│                      │ • Teclado puro             │ • Presentaciones           │ • Workflows complejos             │
+│                      │ • Terminales pequeñas      │ • Usuarios visuales        │ • Máxima información              │
+│                      │ • Selección rápida         │ • Demos                    │ • Multitasking                    │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ TIEMPO IMPL.         │ 1-2 días                   │ 2-3 días                   │ 3-4 días                          │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ MANTENIMIENTO        │ ⭐⭐⭐ FÁCIL               │ ⭐⭐ MEDIO                  │ ⭐ COMPLEJO                       │
+└──────────────────────┴────────────────────────────┴────────────────────────────┴───────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                              ATAJOS DE TECLADO COMPARADOS                                                ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┬────────────────────────────┬────────────────────────────┬───────────────────────────────────┐
+│ ATAJO                │ V1: FLAT LIST              │ V2: CARD GRID              │ V3: MULTI-COLUMN                  │
+├──────────────────────┼────────────────────────────┼────────────────────────────┼───────────────────────────────────┤
+│ ↑ / ↓                │ Navegar arriba/abajo       │ Navegar plugins            │ Navegar en panel activo           │
+│ ← / →                │ (no usado)                 │ Volver / Ver detalle       │ Cambiar panel                     │
+│ Space                │ Toggle selección           │ Toggle all plugin          │ Toggle item actual                │
+│ Enter                │ Guardar y salir            │ Ver detalle plugin         │ Confirmar/avanzar                 │
+│ Tab                  │ (no usado)                 │ (no usado)                 │ Cambiar panel (⭐ KEY FEATURE)    │
+│ /                    │ Activar búsqueda (⭐)      │ (no usado)                 │ (no usado)                        │
+│ Esc                  │ Cancelar búsqueda          │ Volver a grid              │ Volver a panel anterior           │
+│ 1-5                  │ (no usado)                 │ (no usado)                 │ Filtrar por tipo (⭐)             │
+│ 0                    │ (no usado)                 │ (no usado)                 │ Quitar filtro                     │
+│ a                    │ (no usado)                 │ (no usado)                 │ Select ALL (⭐)                   │
+│ d                    │ (no usado)                 │ (no usado)                 │ Deselect ALL (⭐)                 │
+│ s                    │ (no usado)                 │ Guardar y salir            │ Guardar y salir                   │
+│ q                    │ Salir                      │ Salir                      │ Salir                             │
+└──────────────────────┴────────────────────────────┴────────────────────────────┴───────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                            RECOMENDACIONES DE USO                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SI ERES...                                        │ USA...                    │ PORQUE...                                │
+├───────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────┤
+│ Desarrollador que usa teclado 90% del tiempo     │ V1: FLAT LIST             │ Máxima velocidad, búsqueda integrada     │
+│ Usuario con terminal 80x24 o menor               │ V1: FLAT LIST             │ Única que funciona bien en pequeño       │
+│ Necesitas implementar RÁPIDO (1-2 días)          │ V1: FLAT LIST             │ Menos código, más simple                 │
+│ Prefieres simplicidad y mantenibilidad           │ V1: FLAT LIST             │ 220 líneas, fácil de entender            │
+├───────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────┤
+│ Vas a hacer una demo o presentación              │ V2: CARD GRID             │ Visual, moderno, impresionante           │
+│ Tus usuarios son más visuales que técnicos       │ V2: CARD GRID             │ Progress bars, diseño limpio             │
+│ Quieres que los usuarios "descubran" plugins     │ V2: CARD GRID             │ Cards invitan a explorar                 │
+│ Terminal mediana-grande (100x30+)                │ V2: CARD GRID             │ Aprovecha espacio visual                 │
+├───────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────┤
+│ Power user que domina atajos de teclado          │ V3: MULTI-COLUMN          │ 15+ shortcuts, máxima eficiencia         │
+│ Necesitas ver mucha información a la vez         │ V3: MULTI-COLUMN          │ 3 paneles simultáneos                    │
+│ Terminal grande (120x40+)                        │ V3: MULTI-COLUMN          │ Aprovecha todo el espacio                │
+│ Workflow complejo con filtros y preview          │ V3: MULTI-COLUMN          │ Filtros inteligentes, preview panel      │
+│ Construyes herramienta para devs avanzados       │ V3: MULTI-COLUMN          │ Información densa, control total         │
+└───────────────────────────────────────────────────┴───────────────────────────┴──────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                              MI RECOMENDACIÓN FINAL                                                      ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+🏆 EMPIEZA CON V1 (FLAT LIST) 🏆
+
+¿Por qué?
+✓ Cubre el 90% de casos de uso
+✓ Solo 220 líneas (vs 456 de blessed actual)
+✓ Tiene búsqueda integrada (feature más pedida)
+✓ Funciona en CUALQUIER terminal
+✓ Implementación: 1-2 días
+✓ Fácil de mantener y extender
+
+Luego, si necesitas más:
+→ Agrega V2 como --ui=cards para demos
+→ Agrega V3 como --ui=pro para power users
+
+Estrategia híbrida:
+  curator select              # Default: V1
+  curator select --ui=cards   # V2 para presentaciones
+  curator select --ui=pro     # V3 para power users
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════

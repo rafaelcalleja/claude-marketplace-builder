@@ -1,0 +1,104 @@
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ ⚡ Plugin Curator - Multi-Column Dashboard                                                                               ║
+║                                                   Tab: Switch Panes | a: All | d: Clear | s: Save | q: Quit            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────┬──────────────────────────────────────┬────────────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)        │ 🔧 SECURITY-GUIDANCE                 │ 📊 PREVIEW                                             │
+├────────────────────────┼──────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│                        │                                      │                                                        │
+│ ▶ security-guidance    │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All │ review-security                                        │
+│   pr-review-toolkit    │                                      │                                                        │
+│   feature-dev [5]      │ [✓] ⌘ review-security                │ Type: command                                          │
+│   commit-commands      │ [ ] ⌘ audit-code                     │ ID: security-guidance:command:0                        │
+│   tdd-workflows        │ [ ] ⌘ scan-dependencies              │                                                        │
+│   code-review-ai       │ [✓] 🤖 security-auditor              │ Status: ✓ SELECTED                                     │
+│   agent-orchestration  │ [ ] 🤖 vulnerability-hunter          │                                                        │
+│   llm-application-dev  │ [ ] ★ secure-coding-patterns         │ ╭────────────────────────────────────────────────────╮ │
+│   frontend-mobile      │ [✓] ⚡ PreToolUse                     │ │ Preview:                                           │ │
+│   backend-architect    │ [ ] ⚡ PostToolUse                    │ │                                                    │ │
+│   devops-tools         │ [ ] ⚡ SessionStart                   │ │ Execute security review command from CLI           │ │
+│   testing-suite        │ [ ] ⚡ PreCommand                     │ │                                                    │ │
+│   monitoring           │ [✓] ⚙ security-scanner               │ │ Automatically scans code for security              │ │
+│   logging              │ [ ] ⚙ vulnerability-db               │ │ vulnerabilities before tool execution              │ │
+│   api-gateway          │                                      │ ╰────────────────────────────────────────────────────╯ │
+│   auth-service         │                                      │                                                        │
+│   cache-layer          │ PRESIONA 1 PARA FILTRAR SOLO ⌘      │ ╭────────────────────────────────────────────────────╮ │
+│   database-tools       │ PRESIONA 2 PARA FILTRAR SOLO 🤖      │ │ 📈 Selection Stats                                 │ │
+│   ml-pipeline          │ PRESIONA 3 PARA FILTRAR SOLO ★       │ │                                                    │ │
+│   data-processing      │ PRESIONA 4 PARA FILTRAR SOLO ⚡      │ │ Total: 23 selected                                 │ │
+│   ui-components        │ PRESIONA 5 PARA FILTRAR SOLO ⚙       │ │ Plugins: 7 active                                  │ │
+│   analytics            │ PRESIONA 0 PARA QUITAR FILTRO        │ │                                                    │ │
+│   notifications        │                                      │ │ Commands: 8                                        │ │
+│   workflows            │                                      │ │ Agents: 5                                          │ │
+│                        │                                      │ │ Skills: 2                                          │ │
+│                        │                                      │ │ Hooks: 6                                           │ │
+│                        │                                      │ │ MCPs: 2                                            │ │
+│                        │                                      │ ╰────────────────────────────────────────────────────╯ │
+└────────────────────────┴──────────────────────────────────────┴────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Pane: components                │                Selected: 23 / 156                │                Space: Toggle | ↑↓: Navigate │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+VISTA CON FILTRO ACTIVADO (PRESIONANDO 2 PARA SOLO AGENTS):
+
+┌────────────────────────┬──────────────────────────────────────┬────────────────────────────────────────────────────────┐
+│ 📦 PLUGINS (24)        │ 🔧 SECURITY-GUIDANCE [🤖 FILTER ON] │ 📊 PREVIEW                                             │
+├────────────────────────┼──────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│                        │                                      │                                                        │
+│ ▶ security-guidance    │ Filter: 1:⌘ 2:🤖 3:★ 4:⚡ 5:⚙ 0:All │ security-auditor                                       │
+│   pr-review-toolkit    │                                      │                                                        │
+│   feature-dev [5]      │ [✓] 🤖 security-auditor              │ Type: agent                                            │
+│   commit-commands      │ [ ] 🤖 vulnerability-hunter          │ ID: security-guidance:agent:0                          │
+│   tdd-workflows        │                                      │                                                        │
+│                        │ SOLO MOSTRANDO AGENTS (2)            │ Status: ✓ SELECTED                                     │
+│                        │ PRESIONA 0 PARA VER TODO             │                                                        │
+│                        │                                      │ ╭────────────────────────────────────────────────────╮ │
+│                        │                                      │ │ Preview:                                           │ │
+│                        │                                      │ │                                                    │ │
+│                        │                                      │ │ AI assistant specialized in security               │ │
+│                        │                                      │ │ auditing and vulnerability detection               │ │
+│                        │                                      │ │                                                    │ │
+│                        │                                      │ │ Capabilities:                                      │ │
+│                        │                                      │ │ • Code security analysis                           │ │
+│                        │                                      │ │ • Vulnerability scanning                           │ │
+│                        │                                      │ │ • Security best practices                          │ │
+│                        │                                      │ ╰────────────────────────────────────────────────────╯ │
+└────────────────────────┴──────────────────────────────────────┴────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+CARACTERÍSTICAS:
+✓ 3 paneles simultáneos (máxima información)
+✓ Tab para cambiar foco entre columnas
+✓ Filtrado inteligente por tipo (1-5 keys)
+✓ Panel de preview con detalles
+✓ Estadísticas en tiempo real
+✓ Atajos globales (a: All, d: Clear)
+✓ Navegación fluida entre panes
+✓ Información contextual por panel
+
+MEJOR PARA:
+• Power users y desarrolladores avanzados
+• Terminales muy grandes (120x40+)
+• Máxima eficiencia en selección
+• Workflows complejos
+• Usuarios que dominan keyboard shortcuts
+
+LÍNEAS DE CÓDIGO: ~350
+
+ATAJOS ESPECIALES:
+Tab       - Cambiar panel activo (Plugins → Components → Preview → Plugins)
+1-5       - Filtrar por tipo (1:Commands, 2:Agents, 3:Skills, 4:Hooks, 5:MCPs)
+0         - Quitar filtro
+a         - Seleccionar TODO
+d         - Deseleccionar TODO
+Space     - Toggle item actual
+Enter     - Confirmar/avanzar
+←→        - Navegar entre paneles
+↑↓        - Navegar dentro del panel
+s         - Guardar y salir
+q         - Salir sin guardar

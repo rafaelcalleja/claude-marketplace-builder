@@ -3,11 +3,13 @@ module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
   roots: ['<rootDir>/tests'],
-  testMatch: ['**/*.test.ts'],
+  testMatch: ['**/*.test.ts', '**/*.test.tsx'],
   collectCoverageFrom: [
     'src/**/*.ts',
+    'src/**/*.tsx',
     '!src/**/*.d.ts',
     '!src/**/*.test.ts',
+    '!src/**/*.test.tsx',
   ],
   coverageThreshold: {
     global: {
@@ -24,11 +26,13 @@ module.exports = {
     '^.+\\.tsx?$': ['ts-jest', {
       tsconfig: {
         module: 'commonjs',
+        jsx: 'react',
       },
     }],
   },
   transformIgnorePatterns: [
-    'node_modules/(?!(chalk|#ansi-styles|#supports-color)/)',
+    'node_modules/(?!(chalk|#ansi-styles|#supports-color|ink-testing-library)/)',
   ],
   extensionsToTreatAsEsm: ['.ts'],
+  setupFilesAfterEnv: ['<rootDir>/tests/__mocks__/ink-setup.ts'],
 };

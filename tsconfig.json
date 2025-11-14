@@ -4,11 +4,13 @@
     "module": "CommonJS",
     "moduleResolution": "node",
     "lib": ["ES2022"],
+    "jsx": "react",
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "declaration": true,
@@ -19,17 +21,17 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "src/**/*.tsx"],
   "exclude": [
     "node_modules",
     "dist",
     "tests",
     "**/*.test.ts",
+    "**/*.test.tsx",
     "src/select-blessed.ts",
     "src/select-blessed-v2.ts",
     "src/select-blessed-v3.ts",
     "src/select-blessed-v4.ts",
-    "src/select-blessed-v5.ts",
-    "src/select.tsx"
+    "src/select-blessed-v5.ts"
   ]
 }
