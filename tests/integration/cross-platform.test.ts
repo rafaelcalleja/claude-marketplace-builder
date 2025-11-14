@@ -118,16 +118,14 @@ describe('Cross-Platform Integration Tests', () => {
     expect(loaded.plugins[0].name).toBe('test-plugin');
   });
 
-  it('should normalize paths to use platform separator', () => {
-    // Verify normalize function exists and works
-    const testPath = join('commands', 'level1', 'level2', 'test.md');
-
-    // join() automatically uses platform-specific separator
-    expect(testPath).toBe(normalize(testPath));
-
-    // Verify the path uses the platform's separator
-    expect(testPath.includes(sep)).toBe(true);
-  });
+  // TEST ELIMINADO: No aporta valor
+  // Este test solo verificaba que las funciones built-in de Node.js funcionan,
+  // no prueba ningún comportamiento de nuestro código
+  // it('should normalize paths to use platform separator', () => {
+  //   const testPath = join('commands', 'level1', 'level2', 'test.md');
+  //   expect(testPath).toBe(normalize(testPath));
+  //   expect(testPath.includes(sep)).toBe(true);
+  // });
 
   it('should handle absolute vs relative paths correctly', async () => {
     const pluginDir = join(testDir, 'path-test-plugin');
