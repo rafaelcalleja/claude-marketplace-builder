@@ -19,8 +19,10 @@ describe('tree-utils', () => {
 
       expect(tree.name).toBe('TEST-PLUGIN');
       expect(tree.id).toBe('test-plugin:root');
+      expect(tree.extended).toBe(true); // Root should be expanded
       expect(tree.children).toHaveLength(1);
       expect(tree.children![0].name).toBe('» COMMANDS (2)');
+      expect(tree.children![0].extended).toBe(true); // Section should be expanded by default
       expect(tree.children![0].children).toHaveLength(2);
       expect(tree.children![0].children![0].id).toBe('test-plugin:command:commands/foo.md');
     });
@@ -36,6 +38,7 @@ describe('tree-utils', () => {
 
       expect(tree.children).toHaveLength(1);
       expect(tree.children![0].name).toBe('↠ AGENTS (1)');
+      expect(tree.children![0].extended).toBe(true); // Section should be expanded by default
       expect(tree.children![0].children![0].name).toBe('helper');
     });
 
@@ -50,6 +53,7 @@ describe('tree-utils', () => {
 
       expect(tree.children).toHaveLength(1);
       expect(tree.children![0].name).toBe('★ SKILLS (2)');
+      expect(tree.children![0].extended).toBe(true); // Section should be expanded by default
       expect(tree.children![0].children).toHaveLength(2);
     });
 
@@ -74,6 +78,7 @@ describe('tree-utils', () => {
 
       expect(tree.children).toHaveLength(1);
       expect(tree.children![0].name).toBe('⚡ HOOKS (1)');
+      expect(tree.children![0].extended).toBe(true); // Section should be expanded by default
       expect(tree.children![0].children![0].name).toContain('pre-commit');
       expect(tree.children![0].children![0].id).toBe('test-plugin:hook:pre-commit:0');
     });
@@ -97,6 +102,7 @@ describe('tree-utils', () => {
 
       expect(tree.children).toHaveLength(1);
       expect(tree.children![0].name).toBe('⚙ MCPs (1)');
+      expect(tree.children![0].extended).toBe(true); // Section should be expanded by default
       expect(tree.children![0].children![0].name).toContain('filesystem');
     });
 
@@ -121,6 +127,10 @@ describe('tree-utils', () => {
         '⚡ HOOKS (1)',
         '⚙ MCPs (1)',
       ]);
+      // All sections should be expanded by default
+      tree.children!.forEach((section) => {
+        expect(section.extended).toBe(true);
+      });
     });
 
     it('should handle empty plugin', () => {
